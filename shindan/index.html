@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIで何で稼げるか診断</title>
+<meta name="description" content="パソコンが苦手な人向けの無料診断。7つの質問で、AIを使って何で稼げるか4タイプで分かります。登録不要。">
+<meta property="og:title" content="パソコン苦手でも、AIで何で稼げるか診断">
+<meta property="og:description" content="7つの質問で、あなたに向く稼ぎ方と今日できる最初の一歩が分かる無料診断。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#111;--sub:#555;--line:#111;--red:#e4002b;--grey:#f1f1f1}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f2f2f2;--sub:#aaa;--line:#f2f2f2;--grey:#1c1c1c}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+header{border-top:10px solid var(--ink)}
+h1{font:900 clamp(30px,6vw,48px)/1.1 "Noto Sans JP",sans-serif;margin:8px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--sub);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-weight:700;font-size:14px}
+.meta span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:6px;vertical-align:middle}
+#quiz{border-top:3px solid var(--ink)}
+.prog{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.num{font:800 clamp(56px,14vw,96px)/1 "Archivo",sans-serif;font-stretch:112%;color:var(--red)}
+.of{font:800 20px "Archivo",sans-serif;color:var(--sub)}
+.bar{height:6px;background:var(--grey);margin:6px 0 20px}.bar i{display:block;height:100%;background:var(--red);transition:width .25s}
+h2{font:900 clamp(22px,4.5vw,30px)/1.3 "Noto Sans JP",sans-serif;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;font:700 17px/1.5 "Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);padding:14px 16px;min-height:56px;cursor:pointer}
+.opt:hover{background:var(--grey)}.opt:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.back{margin-top:16px;background:none;border:0;color:var(--sub);font:700 15px "Noto Sans JP",sans-serif;min-height:44px;cursor:pointer;padding:0;text-decoration:underline}
+.type{font-weight:700;color:var(--red);margin:0}
+.res h2{font-size:clamp(28px,6vw,42px);line-height:1.15;margin:4px 0 10px}
+.res h3{font:900 19px/1.4 "Noto Sans JP",sans-serif;margin:28px 0 10px;border-top:3px solid var(--ink);padding-top:12px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.row b{display:block;height:14px;background:var(--grey)}.row b i{display:block;height:100%;background:var(--ink)}
+.row.top b i{background:var(--red)}.row em{font-style:normal;text-align:right;font-family:"Archivo",sans-serif}
+ol.steps{padding:0;margin:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--grey)}
+ol.steps li::before{content:counter(s);font:800 28px/1 "Archivo",sans-serif;color:var(--red)}
+.prompt{background:var(--grey);padding:14px 16px;font-size:16px;white-space:pre-wrap;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;font:700 16px "Noto Sans JP",sans-serif;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.note{font-size:14px;color:var(--sub);margin:6px 0 0}
+.honest{border-left:6px solid var(--red);padding:6px 0 6px 14px;margin:20px 0 0}
+.go{display:grid;gap:10px}
+.go a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:2px solid var(--ink);padding:14px 16px;color:var(--ink);text-decoration:none}
+.go a:hover{background:var(--grey)}
+.go a strong{font-size:17px}.go a span{color:var(--sub);font-size:14px;grid-column:1}.go a em{font-style:normal;font:800 18px "Archivo",sans-serif;grid-row:1/3;grid-column:2;color:var(--red)}
+.pr{font-size:14px;color:var(--sub);margin-top:14px}
+footer{border-top:10px solid var(--ink);font-size:14px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p class="type">無料・登録なし・3分</p>
+<h1>パソコン苦手でも、<br>AIで何で稼げるか診断</h1>
+<p class="lead">7つの質問に答えると、あなたに向く稼ぎ方と、今日できる最初の一歩が出ます。</p>
+<div class="meta"><span>答えは保存されません</span><span>スマホでそのまま</span><span>作ったのはパソコン苦手な本人</span></div>
+</div></header>
+
+<main id="quiz" class="band" aria-live="polite"><div class="wrap" id="box"></div></main>
+
+<footer class="band"><div class="wrap">
+<p>ビヨンド企画。この診断は向き不向きの目安で、収入を約束するものではありません。僕自身も収益0円から、実際にやっていることを全部見せながら試しています。</p>
+</div></footer>
+
+<script>
+{
+const T={
+ A:{n:"声と動画で育てるタイプ",s:"顔を出さずに、AIに台本と字幕を作らせてショート動画を毎日出す",
+  why:"話すこと・毎日少しずつが向いています。動画は台本・字幕・画像までAIに任せられるので、パソコンが苦手でもスマホ中心で回せます。",
+  steps:["動画のテーマを1つだけ決める(例: スマホの困りごと、仕事の小ワザ)","下の頼み方をAIに貼って、台本を3本作ってもらう","スマホで1本だけ撮る・作る。完璧より「出す」が先"],
+  p:"パソコンが苦手な人向けに、〇〇の豆知識を60秒で話す台本を3本作って。最初の3秒で「えっ」と思う一言を入れて、最後に次回の予告を1行入れて。",
+  warn:"YouTubeで広告のお金が入るには、登録者数など公式の条件があります。最初の数か月は「育てる期間」と考えてください。"},
+ B:{n:"体験を書いて売るタイプ",s:"失敗も含めた自分の体験を、AIと一緒に記事にして、続きを有料にする",
+  why:"書く・まとめる・積み上げるが向いています。うまくいった話より、つまずいた話のほうが同じ悩みの人に読まれます。",
+  steps:["この1か月でつまずいたことを3つ、メモに書き出す","下の頼み方でAIに記事の下書きを作ってもらう","noteに無料で1本出す。有料にするのは反応を見てから"],
+  p:"次のメモを、同じことで困っている初心者向けの記事にして。見出しは3つ、最後に「私が次にやること」を1行。うそや大げさな表現は入れないで。\nメモ: (ここに書き出した3つ)",
+  warn:"他人の文章や画像をそのまま使うのはだめです。数字や結果は本当のことだけ書いてください。"},
+ C:{n:"頼まれて稼ぐタイプ",s:"ココナラやクラウドワークスで、AIを道具にして小さな仕事を受ける",
+  why:"締め切りがあるとがんばれる・早く最初の1円がほしい人に向いています。相手がいるので、4タイプの中でいちばん早くお金になりやすい道です。",
+  steps:["クラウドワークスかココナラで、文章・台本・画像づくりの募集を3件読む","下の頼み方でAIに応募文の下書きを作ってもらう","自分の言葉に直して、1件だけ応募する"],
+  p:"次の募集に応募したい。私はパソコンが苦手だけど、AIを使って丁寧に作業できる。押しつけがましくない応募文を200字で書いて。できないことは書かないで。\n募集: (ここに募集文を貼る)",
+  warn:"AIの出した物は、納品前に必ず自分で読み直してください。AIの使用を断っている募集もあるので、募集文をよく読んでください。"},
+ D:{n:"紹介で稼ぐタイプ",s:"自分が本当に使って良かった物を、AIと比べて紹介する(アフィリエイト)",
+  why:"買い物や比べるのが好き・ほったらかしの仕組みが好きな人に向いています。一度書いた紹介が、あとから読まれ続けるのが強みです。",
+  steps:["実際に使って良かった物を3つ書き出す(家電、アプリ、本など)","下の頼み方で、比べる記事の下書きをAIに作ってもらう","【PR】の表記をつけて、ブログかnoteに1本出す"],
+  p:"私が実際に使っている〇〇について、良かった点と気になった点を正直に比べる紹介文を作って。どんな人に向くか・向かないかも書いて。言い過ぎの表現は使わないで。",
+  warn:"広告のリンクには【PR】などの表記が必要です。使っていない物は勧めないのが、長く信用されるいちばんの近道です。"}
+};
+const Q=[
+ {q:"1日にAIの作業に使えそうな時間は?",o:[["15分くらい",{A:1,D:1}],["30分くらい",{A:1,B:1}],["1時間くらい",{B:1,C:1}],["平日は無理、休日にまとめて",{B:1,D:1}]]},
+ {q:"人に見られるのは、どこまでOK?",o:[["顔も声も出したくない",{D:2,B:1}],["声だけならOK",{A:2}],["文章なら出せる",{B:2}],["知らない人とのやりとりも平気",{C:2}]]},
+ {q:"どちらかというと得意なのは?",o:[["話す・説明する",{A:2}],["書く・まとめる",{B:2}],["頼まれたことをきっちりやる",{C:2}],["買い物で比べて選ぶ",{D:2}]]},
+ {q:"お金の入り方、どれがいい?",o:[["少なくても早く最初の1円がほしい",{C:2}],["時間がかかっても積み上げたい",{A:1,B:1}],["寝ている間にも入る形がいい",{D:2}],["まだ分からない",{A:1,C:1}]]},
+ {q:"人に話せそうな経験は?",o:[["仕事や趣味で長く続けたこと",{B:1,C:1}],["失敗談ならたくさんある",{B:2,A:1}],["よく買い物の相談をされる",{D:2}],["特にない",{A:1,D:1}]]},
+ {q:"AIに一番任せたいのは?",o:[["動画づくり",{A:2}],["文章の下書き",{B:2}],["仕事の作業そのもの",{C:2}],["商品選び・比較",{D:2}]]},
+ {q:"続けられそうなペースは?",o:[["毎日ちょっとずつ",{A:2}],["週1回じっくり",{B:2}],["締め切りがあればがんばれる",{C:2}],["一度作ったらほったらかしたい",{D:2}]]}
+];
+const L={tebiki:"https://note.com/lofty_pansy8625/n/n10a59d77666b",pack:"https://note.com/lofty_pansy8625/m/m5f954c69386c",line:"https://lin.ee/TQfGlyP",pc:"https://www.amazon.co.jp/s?k=%E3%83%9E%E3%82%A6%E3%82%B9%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF%E3%83%BC+E5-165&tag=aibeyondzero-22"};
+let st={a:[]};
+const box=document.getElementById("box");
+const score=()=>{const s={A:0,B:0,C:0,D:0};st.a.forEach((c,i)=>{const w=Q[i].o[c][1];for(const k in w)s[k]+=w[k]});return s};
+function draw(){
+ const i=st.a.length;
+ if(i<Q.length){
+  box.innerHTML=`<div class="prog"><span class="num">${i+1}</span><span class="of">/ ${Q.length}</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><h2>${Q[i].q}</h2><div class="opts">${Q[i].o.map((o,k)=>`<button class="opt" id="o${k}" data-k="${k}">${o[0]}</button>`).join("")}</div>${i?'<button class="back" id="back">ひとつ前に戻る</button>':""}`;
+ } else {
+  const s=score(),order=Object.keys(s).sort((a,b)=>s[b]-s[a]),k=order[0],t=T[k],mx=Math.max(...Object.values(s))||1;
+  const second=T[order[1]];
+  box.innerHTML=`<div class="res"><p class="type">あなたは</p><h2>${t.n}</h2><p><strong>${t.s}</strong></p><p>${t.why}</p>
+  <h3>4タイプの向き度</h3><div class="rows">${order.map(x=>`<div class="row${x===k?" top":""}"><span>${T[x].n.replace("タイプ","")}</span><b><i style="width:${s[x]/mx*100}%"></i></b><em>${s[x]}</em></div>`).join("")}</div>
+  <p class="note">2番目は「${second.n}」。組み合わせると強くなります。</p>
+  <h3>今日できる最初の一歩</h3><ol class="steps">${t.steps.map(x=>`<li><span>${x}</span></li>`).join("")}</ol>
+  <h3>そのまま使えるAIへの頼み方</h3><pre class="prompt" id="pr">${t.p}</pre>
+  <div class="acts"><button class="btn" id="cp">頼み方をコピー</button><button class="btn ghost" id="cpr">結果をコピー</button><button class="btn ghost" id="again">もう一度診断する</button></div><p class="note" id="msg"></p>
+  <p class="honest">${t.warn}</p>
+  <h3>僕がゼロからやったことを全部まとめています</h3>
+  <div class="go">
+   <a href="${L.line}"><strong>LINEで「頼み方ひな型」を無料でもらう</strong><span>登録した人に、ひな型とおまけ10個を送っています</span><em>0円</em></a>
+   <a href="${L.pack}"><strong>実録「声で頼んだら、ここまでできた」全話パック</strong><span>パソコン苦手な本人が、AIに声で頼んで作った記録</span><em>2,980円</em></a>
+   <a href="${L.tebiki}"><strong>手引き「知識ゼロから30日、AIに作らせて稼ぐしくみの作り方」</strong><span>1日1つずつ、30日分の手順と貼れる指示文</span><em>4,980円</em></a>
+  </div>
+  <p class="pr">【PR】僕が実際に使っているパソコンは<a href="${L.pc}">マウスコンピューターのE5-165(Amazonで見る)</a>です。Amazonのアソシエイトとして、ビヨンド企画は適格販売により収入を得ています。</p></div>`;
+ }
+ box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{st.a.push(+b.dataset.k);save();draw();window.scrollTo({top:document.getElementById("quiz").offsetTop-8,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});box.querySelector(".opt")?.focus?.()});
+ const bk=document.getElementById("back");if(bk)bk.onclick=()=>{st.a.pop();save();draw()};
+ const ag=document.getElementById("again");if(ag)ag.onclick=()=>{st.a=[];save();draw()};
+ const msg=document.getElementById("msg");
+ const copy=(txt,ok)=>{navigator.clipboard.writeText(txt).then(()=>msg.textContent=ok).catch(()=>msg.textContent="コピーできませんでした。長押しで選んでコピーしてください。")};
+ const cp=document.getElementById("cp");if(cp)cp.onclick=()=>copy(document.getElementById("pr").textContent,"コピーしました。AIに貼ってください。");
+ const cr=document.getElementById("cpr");if(cr){const k=Object.entries(score()).sort((a,b)=>b[1]-a[1])[0][0];cr.onclick=()=>copy(`AIで何で稼げるか診断の結果は「${T[k].n}」でした。${T[k].s}`,"コピーしました。");}
+}
+function save(){}
+draw();
+}
+</script>
+</body>
+</html>
