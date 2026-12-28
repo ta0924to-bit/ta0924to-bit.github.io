@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>あなたは何タイプの親方？</title>
+<meta property="og:title" content="あなたは何タイプの親方？">
+<meta property="og:description" content="4つ選ぶだけの無料の診断。自分に合う「夜の5分」が分かります。">
+<meta name="description" content="現場で働く人向けの無料のタイプ診断。工事現場の黒板に出る4つの質問に答えると、段取り親方、仕上げ親方など5つのタイプから1つ出ます。タイプごとに、夜の5分でAIにしゃべる文を1つコピーできます。緑の工事黒板の見た目です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Yusei+Magic&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141a17);--ink:light-dark(#16201b,#eef3ef);--sub:light-dark(#4d5a53,#b3c0b8);--pan:light-dark(#e6efe9,#1f2924);--line:light-dark(#9fb0a6,#4c5b53);--link:light-dark(#0d5a3f,#8fd6b5);--g:#17553f;--g2:#0f4231;--w:#c58a4b;--w2:#96622d;--r:#c93d19}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+.site{position:relative;background:linear-gradient(#27406b,#c9785a 78%);padding-top:clamp(20px,3vw,40px);padding-bottom:104px;color:#fff}
+.site>svg{position:absolute;inset:auto 0 0 0;width:100%;height:210px;display:block}
+.site .wrap{position:relative}
+.board{background:var(--g);color:#fff;border:12px solid var(--w);border-bottom-color:var(--w2);border-right-color:var(--w2);border-radius:4px;box-shadow:0 10px 0 rgb(0 0 0/.22);padding:0}
+.row{display:grid;grid-template-columns:minmax(0,5.2em) minmax(0,1fr);border-bottom:2px solid rgb(255 255 255/.75)}
+.row>*{padding:8px 14px}
+.row>:first-child{border-right:2px solid rgb(255 255 255/.75);font-size:15px;display:flex;align-items:center}
+.in{padding:clamp(18px,3.4vw,32px)}
+h1,.type{font-family:"Yusei Magic","BIZ UDPGothic",sans-serif;font-weight:400;font-size:clamp(32px,7.4vw,52px);line-height:1.2}
+h1 span,.type span{display:inline-block}
+.in p{margin-top:12px}
+h2{font-size:clamp(22px,4.4vw,30px);line-height:1.4}
+h3{font-size:19px;line-height:1.5}
+button,.btn{font:inherit;font-weight:700;line-height:1.45;min-height:52px;padding:11px 20px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{background:var(--pan)}
+.main,.pan .main{background:#c93d19;border-color:#c93d19;color:#fff}
+.main:hover{background:#a93112}
+.board button{background:var(--g2);border-color:rgb(255 255 255/.8);color:#fff}
+.board button:hover,.board button[aria-pressed=true]{background:#fff;color:var(--g2)}
+.board button.main{background:#fff;color:var(--g2);border-color:#fff;font-size:19px;margin-top:20px}
+.board button.main:hover{background:#dff0e6}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opts button{justify-content:flex-start;text-align:left}
+.board .back{border:0;background:none;text-decoration:underline;padding-inline:0;margin-top:10px;font-weight:400}
+.board .back:hover{background:none;color:#fff}
+:focus-visible{outline:3px solid light-dark(#0a58ca,#9cc4ff);outline-offset:3px}
+.board :focus-visible{outline-color:#ffd9a8}
+small,.src{font-size:14px;line-height:1.7}
+.say{background:var(--pan);padding:18px;border-radius:4px;margin-top:14px;white-space:pre-line;overflow-wrap:anywhere}
+.steps{margin:16px 0 0;padding-left:1.5em}.steps li{margin-top:6px}
+.nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.pan{background:var(--pan)}
+.pan .btn,.pan button{background:var(--bg)}
+.pan button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ans{margin-top:16px;border-top:2px solid var(--line);padding-top:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:18px}
+.two p{margin-top:6px}
+.two ul{margin:8px 0 0;padding-left:1.2em}
+.sec{margin-top:36px}
+a{color:var(--link)}a.btn{color:var(--ink)}a.btn.main{color:#fff}
+.stamp{display:inline-block;margin-top:14px;font-weight:700;color:light-dark(#b3310f,#ff9d80);border:3px solid;padding:4px 14px;border-radius:4px;transform:rotate(-3deg)}
+.src{color:var(--sub);margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:620px){.two{grid-template-columns:minmax(0,1fr)}.nav .btn,.nav button{width:100%}.board{border-width:9px}}
+</style>
+</head>
+<body>
+<div class="site band" id="top">
+<svg viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 120h150v-34h120v34h200V70h170v50h230V92h140v28h190v90H0z" fill="#5a4a6b"/>
+<g stroke="#2b2f45" stroke-width="7" fill="none"><path d="M60 210V40M200 210V40M340 210V40M30 62h340M30 122h340M30 178h340M60 178l140-56M200 122l140-60"/><path d="M880 210V30M1020 210V30M1160 210V30M850 52h340M850 112h340M850 172h340M880 172l140-60M1020 112l140-60"/></g>
+<path d="M30 116h340v10H30zM850 106h340v10H850z" fill="#a8763f"/>
+<path d="M0 192h1200v18H0z" fill="#2b2438"/>
+<g><path d="M508 160h112v22H508zM620 128h34l16 28v26h-50z" fill="#f1ece2"/><path d="M628 134h22l11 20h-33z" fill="#5f86ab"/><path d="M508 150h112v12H508z" fill="#cfc8ba"/><path d="M516 142h98v8h-98z" fill="#a8763f"/><path d="M664 162h7v8h-7z" fill="#ffd9a8"/><circle cx="534" cy="183" r="12" fill="#1c1826"/><circle cx="642" cy="183" r="12" fill="#1c1826"/><circle cx="534" cy="183" r="5" fill="#b9b2a6"/><circle cx="642" cy="183" r="5" fill="#b9b2a6"/></g>
+</svg>
+<div class="wrap"><div class="board">
+<div class="row"><span>名前</span><span id="lab">現場の人の、タイプ診断</span></div>
+<div class="row"><span>時間</span><span id="cnt">4つ選ぶだけ。1分くらい</span></div>
+<div class="in" id="bd" tabindex="-1" style="outline:0">
+<h1><span>あなたは</span><span>何タイプの</span><span>親方？</span></h1>
+<p>自分に合う「夜の5分」が、1つ分かります。</p>
+<button class="main" id="go">はじめる</button>
+<p><small>無料です。名前も会社名も聞きません。運転中と作業中は、しないでください。</small></p>
+</div></div></div></div>
+
+<main id="res" hidden>
+<div class="band"><div class="wrap">
+<h2>今夜は、この文だけ。</h2>
+<p>AIのアプリを開いて、貼って、しゃべるだけです。</p>
+<div class="say" id="say"></div>
+<div class="nav"><button class="main" id="cp">この文をコピーする</button><button id="ok" aria-pressed="false">できた</button></div>
+<p class="src" id="ms" role="status"></p>
+<div id="done" hidden><p class="stamp">今日の夜礼、完了</p><p style="margin-top:10px">それで十分です。明日の朝、できた文を1回だけ見てください。</p></div>
+<ol class="steps"><li>ChatGPT、Gemini、Claudeの、どれか1つを開く。</li><li>コピーした文を貼って、送る。</li><li>キーボードのマイクを押して、しゃべって答える。</li></ol>
+<p class="src">アプリがまだない人は、はじめに入れて、登録する時間がかかります。お客さんの名前、住所、暗証番号は書かないでください。AIは間違えることがあります。危ない所や寸法は、現場で決めてください。</p>
+</div></div>
+
+<div class="band pan"><div class="wrap">
+<h2>クイズ。なぜ、ファイルは迷子になるのか？</h2>
+<div class="nav" id="qz"><button data-q="0">名前が短いから</button><button data-q="1">しまう場所を決めていないから</button><button data-q="2">夜は暗いから</button></div>
+<div class="ans" id="qa" hidden><p><strong id="qr"></strong></p><p>工具箱を決めずに、道具を置いて帰るのと同じです。フォルダは工具箱。ファイルは、中の道具です。</p><p style="margin-top:8px">作った人の話です。始めたころは、ファイルが全然わからなくて、迷いました。この診断では、ファイルは使いません。しゃべるだけです。</p></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>もっとやってみたい人へ</h2>
+<div class="two">
+<div><h3>無料で読める所</h3><ul><li>夜1 明日の段取り</li><li>夜2 今さら聞きにくいこと</li><li>AIに言わないこと、決めさせないこと</li></ul></div>
+<div><h3>有料の所</h3><p id="paid"></p></div>
+</div>
+<div class="nav" id="sell"></div>
+<p class="src">「夜礼(やれい)」は、夜の5分、AIにしゃべることです。</p>
+<div class="sec" id="pr" hidden><h3>現場であると楽な物【PR】</h3><p>下は広告のリンクです。買うと、ビヨンド企画にお金が入ることがあります。なくても、上の文は全部できます。</p>
+<p style="margin-top:8px"><a id="p0" rel="sponsored noopener" target="_blank">画面にさわれる作業手袋</a><br><a id="p1" rel="sponsored noopener" target="_blank">落としても割れにくいスマホケース</a></p>
+<p class="src">僕が使って選んだ物ではありません。中身に合いそうな物を並べました。Amazonのアソシエイトとして、ビヨンド企画は適格販売により収入を得ています。</p></div>
+<div class="nav sec"><button id="ag">もう1回やる</button><a class="btn" id="ln" target="_blank" rel="noopener">LINEで聞く</a></div>
+<p class="src">作った人: ビヨンド企画のタカト。今も現場に出ています。この診断は遊びです。どのタイプも、いい親方です。文はAIと一緒に作りました。</p>
+</div></div>
+</main>
+<script>{
+// ここだけ直せば出せます。空のままなら「準備中」と出ます。
+const SELL={guideUrl:"",guidePrice:"3,980円"};
+// Amazonの紹介の登録に、このサイトが入っているのを確かめたら true にする
+const PR=false;
+const LINE="https://lin.ee/TQfGlyP";
+const amz=k=>`https://www.amazon.co.jp/s?k=${encodeURIComponent(k)}&tag=aibeyondzero-22`;
+const $=i=>document.getElementById(i);
+const Q=[
+["仕事終わり、いちばん「よし」と思うのは？",[["予定どおりに終わった時","D"],["仕上がりがきれいな時","S"],["見えない所まで、ちゃんとやれた時","M"],["明日が休みの時","Y"],["若い人が、1つ覚えてくれた時","O"]]],
+["朝、現場に着いて最初に見るのは？",[["今日やる順番","D"],["昨日の仕上がり","S"],["下地や、かくれる所","M"],["天気と、帰れそうな時間","Y"],["みんなの顔","O"]]],
+["仲間に言われて、うれしいのは？",[["「段取りがいいな」","D"],["「きれいだな」","S"],["「そこまでやるのか」","M"],["「楽しそうだな」","Y"],["「教え方がうまいな」","O"]]],
+["今夜、1つ楽になるなら？",[["明日の用意","D"],["仕上がりを、人に説明すること","S"],["今日の仕事を、人に見せること","M"],["休みの予定を決めること","Y"],["人に教えること","O"]]]];
+const T={
+D:{n:"段取り 親方",g:"始まる前に、もう半分終わらせている人です。先を見る力があります。",night:"夜1 明日の段取り(無料)",paid:"夜3から夜7。仕上がりの絵、写真に付ける3行、休みの予定、朝の知らせ、腕の話。7日の見習い表と、連絡の型10こも付きます。",
+s:"明日の現場の段取りを手伝ってください。\n短い質問を1つずつ、全部で3つしてください。\n私はしゃべって答えます。\n最後に、朝やることを3行にしてください。\n人の名前、会社の名前、住所は聞かないでください。"},
+S:{n:"仕上げ 親方",g:"できあがりが、頭の中にもう見えている人です。目が、きびしくて正しい。",night:"夜3 まだない壁を、先に見せる",paid:"あなたに合うのは夜3です。頭の中の仕上がりを、絵にします。ほかに夜4から夜7、7日の見習い表、連絡の型10こが入っています。",
+s:"頭の中にある仕上がりを、言葉にしたいです。\n短い質問を1つずつ、全部で3つしてください。\n色、材料、見た感じの順に聞いてください。\n最後に、だれでも絵が思いうかぶ3行にしてください。\n人の名前、会社の名前、住所は聞かないでください。"},
+M:{n:"背中で語る 親方",g:"人が見ない所で、手をぬかない人です。何年もあとに、分かる仕事です。",night:"夜4 いい仕事を、見える形にする",paid:"あなたに合うのは夜4です。写真1枚に、3行を付けます。ほかに夜3、夜5から夜7、7日の見習い表、連絡の型10こが入っています。",
+s:"今日の仕事で、見えなくなる所にしたことを話します。\n短い質問を1つずつ、全部で2つしてください。\n最後に、仕事を知らない人にも分かる2行にしてください。\n私が言っていないことは、足さないでください。\n人の名前、会社の名前、住所は聞かないでください。"},
+Y:{n:"休みも本気の 親方",g:"働く時は働く。休む時は休む。長く続けられる人です。",night:"夜5 休みの日の予定",paid:"あなたに合うのは夜5です。次の休みの案を、2つ出します。ほかに夜3、夜4、夜6、夜7、7日の見習い表、連絡の型10こが入っています。",
+s:"次の休みに、半日だけ楽しいことをしたいです。\n短い質問を1つずつ、全部で3つしてください。\nそのあと、案を1つだけ出してください。\n行く前に、どこを見て確かめればいいかも教えてください。\n住所は聞かないで、市の名前だけ聞いてください。"},
+O:{n:"教え上手の 親方",g:"自分ができるだけでなく、人もできるようにする人です。現場が、明るくなります。",night:"夜7 腕の話を、文にする",paid:"あなたに合うのは夜7です。腕の話を、文にします。人に渡す「教える紙」の作り方もあります。ほかに夜3から夜6、7日の見習い表、連絡の型10こが入っています。",
+s:"現場で、人によく教えることを1つ話します。\n短い質問を1つずつ、全部で3つしてください。\nどこを見ればいいかを、必ず聞いてください。\n最後に、だれでも分かる3行にしてください。\n私が言っていないことは、足さないでください。\n人の名前、会社の名前、住所は聞かないでください。"}};
+const hero=$("bd").innerHTML,st={a:[],p:"top",ok:false,q:null};
+const sp=s=>s.split(" ").map(x=>`<span>${x}</span>`).join("");
+// 多い物が勝ち。同じ数なら、最後の質問で選んだ物、なければ最初に選んだ物。
+const calc=a=>{const n={};a.forEach(k=>n[k]=(n[k]||0)+1);const m=Math.max(...Object.values(n)),t=Object.keys(n).filter(k=>n[k]===m);return t.includes(a[3])?a[3]:a.find(k=>t.includes(k))};
+const draw=(move)=>{
+ const b=$("bd");$("res").hidden=st.p!=="res";
+ if(st.p==="top"){$("lab").textContent="現場の人の、タイプ診断";$("cnt").textContent="4つ選ぶだけ。1分くらい";b.innerHTML=hero;$("go").onclick=()=>{st.p="q";st.a=[];draw(1)}}
+ else if(st.p==="q"){const i=st.a.length,q=Q[i];$("lab").textContent="現場の人の、タイプ診断";$("cnt").textContent=`${i+1}つ目。全部で4つ`;
+  b.innerHTML=`<h2>${q[0]}</h2><div class="opts">${q[1].map((o,j)=>`<button id="o${j}">${o[0]}</button>`).join("")}</div><button class="back" id="bk">${i?"1つ戻る":"最初に戻る"}</button>`;
+  q[1].forEach((o,j)=>$("o"+j).onclick=()=>{st.a.push(o[1]);if(st.a.length===4){st.p="res";st.ok=false;st.q=null}draw(1)});
+  $("bk").onclick=()=>{if(i)st.a.pop();else st.p="top";draw(1)}}
+ else{const t=T[calc(st.a)];$("lab").textContent="診断の結果";$("cnt").textContent="できました";
+  b.innerHTML=`<p style="margin:0">あなたは</p><h2 class="type">${sp(t.n)}</h2><p>${t.g}</p><p><strong>合う夜: ${t.night}</strong></p>`;
+  $("say").textContent=t.s;$("paid").textContent=t.paid;
+  $("sell").innerHTML=SELL.guideUrl?`<a class="btn main" href="${SELL.guideUrl}">無料の所から読む</a>`:`<p><strong>手引きは、ただいま準備中です。</strong></p>`;
+  if(SELL.guidePrice)$("sell").insertAdjacentHTML("beforeend",`<p>値段は${SELL.guidePrice}。払うのは1回だけです。</p>`);
+  $("ms").textContent="";ok();quiz()}
+ if(move){$("top").scrollIntoView({block:"start"});b.focus({preventScroll:true})}
+};
+const ok=()=>{$("ok").setAttribute("aria-pressed",st.ok);$("done").hidden=!st.ok};
+const quiz=()=>{const n=st.q;$("qa").hidden=n===null;document.querySelectorAll("#qz button").forEach((x,i)=>x.setAttribute("aria-pressed",i===n));if(n!==null)$("qr").textContent=n===1?"当たりです。":"おしい。答えは「しまう場所を決めていないから」です。"};
+$("ok").onclick=()=>{st.ok=!st.ok;ok()};
+document.querySelectorAll("#qz button").forEach((x,i)=>x.onclick=()=>{st.q=i;quiz()});
+$("cp").onclick=()=>{const ng=()=>$("ms").textContent="コピーできませんでした。文を長押しして、選んでください。";try{navigator.clipboard.writeText($("say").textContent).then(()=>$("ms").textContent="コピーしました。AIのアプリに貼ってください。",ng)}catch{ng()}};
+$("ag").onclick=()=>{st.p="top";st.a=[];st.ok=false;st.q=null;draw(1)};
+$("ln").href=LINE;$("pr").hidden=!PR;$("p0").href=amz("作業手袋 タッチパネル対応");$("p1").href=amz("スマホケース 耐衝撃");
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&Array.isArray(d.a)&&d.p){Object.assign(st,d)}draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script>
+</body>
+</html>
