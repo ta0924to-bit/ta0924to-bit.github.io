@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027年のおみくじ</title><meta name="description" content="1日1枚、無料のおみくじ。凶は入っていません。A free Japanese paper fortune, one a day.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Yusei+Magic&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141a17);--ink:light-dark(#16201b,#eef3ef);--sub:light-dark(#4d5a53,#b3c0b8);--pan:light-dark(#e6efe9,#1f2924);--line:light-dark(#9fb0a6,#4c5b53);--g:#17553f;--r:#c93d19}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0;text-wrap:pretty}
+header{background:light-dark(#f3dcc0,#2a221a);padding-top:18px}
+.bar{height:16px;background:linear-gradient(#d09a5e,#96622d)}
+.shop{max-width:720px;margin:0 auto;position:relative}
+.noren{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0 16px}
+.noren i{height:clamp(218px,52vw,264px);background:linear-gradient(90deg,#134735,var(--g) 22%,#1b6249 60%,#134735);border-radius:0 0 3px 3px}
+.noren i:nth-child(even){height:clamp(210px,51vw,256px)}
+.sign{position:absolute;top:0;left:16px;right:16px;min-height:clamp(168px,40vw,206px);padding:14px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;background:linear-gradient(90deg,#134735,#17553f 22%,#1b6249 60%,#134735)}
+h1{font:400 clamp(32px,8.6vw,52px)/1.15 "Yusei Magic","BIZ UDPGothic",sans-serif}
+.sign p{margin-top:12px;max-width:min(26em,100%);font-size:16px;line-height:1.65}
+nav{display:flex;justify-content:center;gap:10px;padding:18px 16px 20px}
+nav a{min-height:48px;min-width:132px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:4px;color:var(--ink);text-decoration:none;font-weight:700}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+main{max-width:720px;margin:0 auto;padding:8px 16px 40px}
+section{padding-top:30px}
+h2{font-size:22px;line-height:1.4;margin-bottom:12px}
+.go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:14px 16px;margin-top:10px;border:2px solid var(--line);border-radius:4px;color:var(--ink);text-decoration:none;min-height:64px}
+.go b{font-size:18px;line-height:1.45}
+.go span{grid-column:1;color:var(--sub);font-size:15px;line-height:1.55}
+.go em{grid-column:2;grid-row:1/span 2;font-style:normal;font-weight:700;white-space:nowrap}
+a.go:hover{background:var(--pan)}
+.top{background:var(--r);border-color:var(--r);color:#fff}.top span{color:#fff}
+a.top:hover{background:#a93112}
+.soon{border-style:dashed}
+.note{background:var(--pan)}
+:focus-visible{outline:3px solid light-dark(#0a58ca,#9cc4ff);outline-offset:3px}
+footer{background:var(--g);color:#fff;padding:22px 16px 32px;font-size:15px}
+footer div{max-width:688px;margin:0 auto}
+footer p+p{margin-top:8px}
+.free{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:18px;align-items:center;background:var(--pan);border-radius:8px;padding:16px}
+.free img{width:100%;height:auto;border-radius:16px;display:block}
+.free h2{font-size:clamp(22px,6vw,30px);line-height:1.25;margin-bottom:8px}
+.free p{font-size:16px;line-height:1.55}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;padding:8px 14px;border-radius:6px;background:var(--r);color:#fff;font-weight:700;text-align:center;text-decoration:none}
+.btn:hover{background:#a93112}
+.card{display:block;border:2px solid var(--line);border-radius:8px;overflow:hidden;color:var(--ink);text-decoration:none}
+.card img{width:100%;height:auto;display:block}.card div{padding:14px 16px 16px}.card b{font-size:21px;line-height:1.35;display:block}.card span{display:block;color:var(--sub);font-size:16px;line-height:1.55;margin-top:4px}
+.pic{grid-template-columns:84px minmax(0,1fr) auto}.pic img{grid-row:1/span 2;width:84px;height:84px;border-radius:6px;object-fit:cover}.pic span{grid-column:2}.pic em{grid-column:3}
+@media(max-width:400px){.pic em{grid-column:2;grid-row:3}.pic img{grid-row:1/span 3}}
+[hidden]{display:none!important}
+.sub2{margin-top:26px}.mini{font-size:15px;color:var(--sub);margin:10px 0 0}.mini.lead1{margin:0 0 12px}[hidden]{display:none!important}
+
+.stage{background:#b3281b;color:#fff;padding:14px 16px 34px;text-align:center}.stage>div{max-width:560px;margin:0 auto}
+.lang{display:flex;justify-content:flex-end;gap:18px;font-size:15px}.lang a{color:#fff;min-height:44px;display:flex;align-items:center;text-decoration:none}.lang a[aria-current]{border-bottom:2px solid #fff}
+.stage h1{font-size:clamp(28px,8.4vw,42px);line-height:1.3;margin:4px 0 6px}
+.stage p{font-size:16px}
+.boxw{height:250px;position:relative;margin:12px auto 0;width:230px}
+.boxw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#box{transform-origin:115px 150px}#stick{transform:translateY(74px);transition:transform .5s cubic-bezier(.2,1.5,.5,1)}
+.shake #box{animation:sh .95s ease-in-out}.out #stick{transform:none}
+@keyframes sh{0%,100%{transform:rotate(0)}15%{transform:rotate(-13deg) translateY(-8px)}32%{transform:rotate(12deg)}50%{transform:rotate(-12deg) translateY(-9px)}68%{transform:rotate(10deg)}84%{transform:rotate(-6deg)}}
+.pull{font:inherit;font-size:20px;font-weight:700;border:0;border-radius:6px;background:#ffd24a;color:#17211c;min-height:58px;padding:0 34px;cursor:pointer;margin-top:12px}
+.paper{background:#fffaf0;color:#1b1b1b;border-radius:3px;margin:16px auto 0;max-width:340px;padding:22px 22px 24px;text-align:left;border-top:9px solid #d9b779;border-bottom:9px solid #d9b779;animation:un .7s ease-out;overflow:hidden}
+@keyframes un{from{clip-path:inset(0 0 92% 0);transform:translateY(-14px)}to{clip-path:inset(0);transform:none}}
+.paper .no{text-align:center;color:#8c2a1c;font-weight:700;font-size:15px}.paper .lv{text-align:center;font-family:"Yusei Magic",sans-serif;font-size:56px;line-height:1.2;color:#b3281b;margin:2px 0 10px}.paper .lv small{display:block;font:700 16px/1.5 "BIZ UDPGothic",sans-serif;color:#5b4a3a}
+.paper p{font-size:17px;line-height:1.75}.paper dl{margin:14px 0 0;border-top:1px solid #dccfb8}.paper dt{font-weight:700;color:#8c2a1c;font-size:15px;margin-top:10px}.paper dd{margin:0;font-size:16px;line-height:1.7}
+.row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}.sh{font:inherit;font-weight:700;border:2px solid #fff;border-radius:6px;background:transparent;color:#fff;min-height:50px;padding:0 20px;cursor:pointer}
+.qz button{font:inherit;font-weight:700;min-height:50px;padding:8px 16px;border:2px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer;margin:10px 8px 0 0}.qz [role=status]{margin-top:12px}
+.back{display:inline-block;margin-top:22px;min-height:44px;color:var(--ink)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #2b6cff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.shake #box,.paper{animation:none}#stick{transition:none}}
+</style></head><body>
+<header class="stage"><div><nav class="lang" aria-label="Language"><a href="#ja" lang="ja">日本語</a><a href="#en" lang="en">English</a></nav>
+<h1 id="h"></h1><p id="lead"></p>
+<div class="boxw" id="bw" aria-hidden="true"><svg viewBox="0 0 230 250"><g id="box"><g id="stick"><rect x="109" y="4" width="13" height="96" rx="4" fill="#f4dfb4"/><rect x="109" y="4" width="13" height="20" rx="4" fill="#b3281b" stroke="#ffd24a" stroke-width="2"/></g>
+<path d="M62 84l24-18h58l24 18v132l-24 18H86l-24-18z" fill="#c98a45"/><path d="M62 84l24 16h58l24-16-24-18H86z" fill="#e6b26c"/><path d="M86 100h58v134H86z" fill="#dba45c"/><ellipse cx="115" cy="82" rx="11" ry="6" fill="#4a2a12"/>
+<path d="M98 118h34v94H98z" fill="#fffaf0"/><text x="115" y="148" text-anchor="middle" font-size="25" font-weight="700" fill="#17211c" font-family="Yusei Magic,sans-serif"><tspan x="115">み</tspan><tspan x="115" dy="28">く</tspan><tspan x="115" dy="28">じ</tspan></text></g></svg></div>
+<button class="pull" id="pull" type="button"></button>
+<div id="res" role="status"></div>
+<div class="row2" id="act" hidden><button class="sh" id="share" type="button"></button></div>
+<p id="next" class="mini" style="color:#fff" hidden></p></div></header>
+<main><section class="qz"><h2 id="qh"></h2><p id="qq"></p><div id="qb"></div><p id="qa" role="status"></p></section>
+<div id="sja"><section><h2>お正月のスマホに、1枚</h2><p class="mini lead1">おみくじの結果とは関係ありません。気に入った絵があった人だけ、どうぞ。</p>
+<a class="card" href="https://tango651.gumroad.com/l/conakg"><img src="../img/omamori8.jpg" width="1080" height="360" alt="お守りの壁紙4枚。恋愛成就、学業成就、金運、開運"><div><b>今年の願いごとは、どれですか？</b><span>恋愛、学業、金運、健康、安産、旅行、商売、開運。お守りの壁紙8枚ぜんぶで5ドル</span></div></a>
+<a class="go pic" href="https://tango651.gumroad.com/l/sheep-nobody-had-seen"><img src="../img/sheep.jpg" width="84" height="84" alt=""><b>だれも見たことがなかった、羊</b><span>昔の絵師は、羊を見ないで描いていました。ひげのある羊の壁紙3枚</span><em>5ドル</em></a>
+<p class="mini">英語のお店サービスで払います。日本からは円でも出て、5ドルは約810円です。</p>
+<a class="back" href="../#ja">入口のページへ戻る</a></section></div><div id="sen"><section><h2>A little Japan for your phone</h2><p class="mini lead1">These have nothing to do with the paper you pulled. Take one only if you like the art.</p>
+<a class="card" href="https://tango651.gumroad.com/l/conakg"><img src="../img/omamori8.jpg" width="1080" height="360" alt="Four omamori wallpapers: love, study, money luck and good fortune"><div><b>What are you wishing for this year?</b><span>8 omamori wallpapers: love, exams, money, health, a baby, a trip, a shop, good fortune. $5 for all 8</span></div></a>
+<a class="go pic" href="https://tango651.gumroad.com/l/sheep-nobody-had-seen"><img src="../img/sheep.jpg" width="84" height="84" alt=""><b>The sheep nobody had seen</b><span>Old Japanese artists drew sheep without ever seeing one. 3 wallpapers in that style</span><em>$5</em></a>
+<a class="back" href="../#en">Back to all links</a></section></div></main>
+<footer><div><p id="f1"></p><p id="f2"></p><p>Beyond Kikaku / ビヨンド企画</p></div></footer>
+<script>
+{'use strict';
+const $=i=>document.getElementById(i);
+const L={ja:{t:'2027年のおみくじ',h:'今年は、どんな年？',l:'箱を振って、1枚。1日1枚まで、無料です。',b:'おみくじを引く',no:n=>'第'+'〇一二三四五六七八'[n]+'番',a:'今日の小さな1手',w:'今年のひとこと',s:'結果を友だちに送る',c:'送る文をコピーしました',nx:'つづきは、また明日。1日1枚引けます。',st:(v)=>'2027年のおみくじは「'+v+'」でした。1日1枚、無料で引けます。',
+ qh:'おみくじクイズ',qq:'「大吉」の次に良いのは、どっち？',qb:['吉','中吉'],qa:'答えは「どちらもある」です。大吉の次を吉にする神社と、中吉にする神社があります。迷ったら、引いた神社の説明を見てみてください。',
+ f1:'お正月を楽しむ遊びです。神社やお寺のおみくじではなく、未来を当てる物でもありません。紙は8種類。前の日と同じ紙は出ません。',f2:'引いた結果は、このスマホの中だけに残ります。どこにも送りません。'},
+en:{t:'Your 2027 omikuji',h:'What kind of year will it be?',l:'Shake the box and pull one paper. One a day, free.',b:'Pull a paper',no:n=>'No. '+n,a:'One small thing for today',w:'A line for your year',s:'Send my paper to a friend',c:'Copied. Paste it anywhere.',nx:'Come back tomorrow for another. One a day.',st:(v)=>'My Japanese New Year fortune for 2027: '+v+'. Pull yours, it’s free.',
+ qh:'Quick quiz',qq:'Daikichi is the best. Which one comes second, kichi or chukichi?',qb:['Kichi','Chukichi'],qa:'Both answers are right somewhere. Some shrines put kichi second, others put chukichi there. In Japan, people check the shrine’s own list.',
+ f1:'This is a small New Year game. It isn’t from a shrine or temple, and it can’t tell the future. There are 8 papers, and you won’t get the same one two days in a row.',f2:'Your paper stays on this phone. Nothing is sent anywhere.'}};
+const P=[
+ [['大吉','Daikichi','Great blessing'],['先に笑った人から、福が来る。','The one who laughs first gets the first piece of luck.'],['久しぶりの人に「あけましておめでとう」と1通だけ送る。','Send one “Happy New Year” to someone you haven’t talked to in a while.']],
+ [['大吉','Daikichi','Great blessing'],['大きな山も、登る時は一歩ずつ。','Even a big mountain is climbed one step at a time.'],['今年やりたいことを、紙に1つだけ書く。','Write down one thing you want to do this year. Only one.']],
+ [['吉','Kichi','Blessing'],['いつもの道に、まだ見ていない物がある。','There’s something new on the road you take every day.'],['いつもと違う道を、5分だけ歩く。','Take a different street today, for just five minutes.']],
+ [['吉','Kichi','Blessing'],['あわてない人ほど、早く着く。','The one who doesn’t rush gets there first.'],['スマホを置いて、お茶を1杯飲む。','Put the phone down and drink one cup of tea.']],
+ [['中吉','Chukichi','Middle blessing'],['半分まで来た。残りは、もう半分だけ。','You’re halfway there. Only the other half is left.'],['やりかけのことを、1つだけ終わらせる。','Finish one thing you left half done.']],
+ [['中吉','Chukichi','Middle blessing'],['聞いた人が、一番の近道を知っている。','The person who asks finds the shortcut.'],['分からないことを1つ、だれかに聞いてみる。','Ask someone about one thing you don’t understand.']],
+ [['小吉','Shokichi','Small blessing'],['小さな「よかった」を、3つ集める年。','A year for collecting small good things.'],['今日よかったことを、寝る前に3つ思い出す。','Before you sleep, remember three good things from today.']],
+ [['末吉','Suekichi','Blessing to come'],['あとから来る福は、長くいてくれる。','Luck that comes late stays longer.'],['玄関のくつを、1足そろえる。','Line up one pair of shoes by the door.']]];
+let lang,busy=0;const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+let mem={};const get=()=>{try{return JSON.parse(localStorage.getItem('omikuji27'))||mem}catch{return mem}},set=v=>{mem=v;try{localStorage.setItem('omikuji27',JSON.stringify(v))}catch{}};
+const name=i=>lang=='ja'?P[i][0][0]:P[i][0][1]+' ('+P[i][0][2]+')';
+function show(i){const t=L[lang],k=lang=='ja'?0:1,e=document.createElement('div');e.className='paper';const add=(p,tag,x,c)=>{const n=document.createElement(tag);n.textContent=x;if(c)n.className=c;p.append(n);return n};
+ add(e,'p',t.no(i+1),'no');const v=add(e,'p',P[i][0][0],'lv');if(k)add(v,'small',P[i][0][1]+', '+P[i][0][2].toLowerCase());
+ const d=add(e,'dl','');add(d,'dt',t.w);add(d,'dd',P[i][1][k]);add(d,'dt',t.a);add(d,'dd',P[i][2][k]);
+ $('res').replaceChildren(e);$('bw').hidden=$('pull').hidden=true;$('act').hidden=$('next').hidden=false}
+function draw(){lang=location.hash=='#en'||(location.hash!='#ja'&&!/^ja/i.test(navigator.language||'ja'))?'en':'ja';const t=L[lang];document.documentElement.lang=lang;document.title=t.t;
+ $('h').textContent=t.h;$('lead').textContent=t.l;$('pull').textContent=t.b;$('share').textContent=t.s;$('next').textContent=t.nx;$('qh').textContent=t.qh;$('qq').textContent=t.qq;$('qa').textContent='';$('f1').textContent=t.f1;$('f2').textContent=t.f2;
+ $('qb').replaceChildren(...t.qb.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>$('qa').textContent=t.qa;return b}));
+ $('sja').hidden=lang!='ja';$('sen').hidden=lang!='en';for(const a of document.querySelectorAll('.lang a'))a.hash=='#'+lang?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ const m=get();if(m.d==day())show(m.i);else{$('res').replaceChildren();$('bw').hidden=$('pull').hidden=false;$('act').hidden=$('next').hidden=true;$('bw').className='boxw'}}
+$('pull').onclick=()=>{if(busy)return;busy=1;const w=$('bw');w.classList.add('shake');setTimeout(()=>w.classList.add('out'),950);setTimeout(()=>{busy=0;const r=crypto.getRandomValues(new Uint8Array(1))[0]%8;let i=r;const m=get();if(m.i===i)i=(i+1)%8;set({d:day(),i});show(i);$('share').focus({preventScroll:true})},1700)};
+$('share').onclick=async()=>{const m=get(),t=L[lang],u=location.origin+location.pathname+'#'+lang,x=t.st(name(m.i));try{if(navigator.share){await navigator.share({text:x,url:u});return}}catch(e){if(e.name=='AbortError')return}
+ try{await navigator.clipboard.writeText(x+' '+u);$('share').textContent=t.c;setTimeout(()=>$('share').textContent=t.s,2500)}catch{prompt('',x+' '+u)}};
+addEventListener('hashchange',draw);draw();}
+</script></body></html>
