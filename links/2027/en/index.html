@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year from Japan, Reiwa 9</title>
+<meta name="claude:search" content="A New Year greeting from Japan. Find your birth year in the Japanese calendar and meet the sheep of 2027.">
+<meta name="description" content="A New Year greeting from Japan. Find your birth year in the Japanese calendar and meet the sheep of 2027.">
+<meta property="og:title" content="Happy New Year from Japan, Reiwa 9">
+<meta property="og:description" content="A New Year greeting from Japan. Find your birth year in the Japanese calendar and meet the sheep of 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ta0924to-bit.github.io/links/2027/en/">
+<meta property="og:image" content="https://ta0924to-bit.github.io/links/2027/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@900&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#c8301f;--ink:#fff;--ac:#ffd34f}
+body{margin:0;color-scheme:only light;background:#fffaf0;color:#2b1620;font:500 17px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,.era{font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:900;margin:0}
+p{margin:0;white-space:pre-line;text-wrap:pretty}
+.hero{position:relative;background:var(--bg);color:var(--ink);overflow:hidden}
+#pt{position:absolute;inset:0;width:100%;height:100%}
+.in{position:relative;max-width:1080px;margin:auto;padding:26px 20px 0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.who{font-weight:700;font-size:16px}
+.era{display:inline-block;margin:14px 0 12px;padding:4px 18px 6px;background:var(--ac);color:var(--on);font-size:20px;border-radius:4px}
+h1{font-size:clamp(27px,8.5vw,58px);line-height:1.25}
+.en h1{font-size:clamp(38px,10vw,62px);line-height:1.1}
+.hero p.say{margin-top:14px;font-weight:700;font-size:clamp(16px,4.3vw,20px)}
+#sh{display:block;width:min(88vw,430px);aspect-ratio:1/.86;height:auto;margin-top:4px;border:0;background:none;padding:0;cursor:pointer}
+#sh canvas{width:100%;height:100%;display:block}
+.hop canvas{animation:h .5s}@keyframes h{40%{transform:translateY(-9%) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.hop canvas{animation:none}}
+main{max-width:720px;margin:auto;padding:34px 20px 10px}
+h2{font-size:clamp(23px,6vw,29px);line-height:1.4}
+.ans{display:grid;gap:10px;margin:18px 0}
+.ans button,.pick select{font:700 18px/1.4 inherit;font-family:inherit;min-height:56px;padding:10px 16px;text-align:left;border:2px solid #2b1620;border-radius:6px;background:#fff;color:#2b1620;cursor:pointer;width:100%}
+.ans button.ok{background:#0f6a4c;color:#fff;border-color:#0f6a4c}.ans button.no{background:#efe6da;color:#6d5a5f;border-color:#b9aaa6}
+.why{background:#fff;border:2px solid #2b1620;border-radius:6px;padding:14px 16px}
+.why b{display:block;font-size:20px;line-height:1.5}
+.go{display:flex;align-items:center;justify-content:center;min-height:58px;margin:26px 0 0;padding:10px 16px;border-radius:6px;background:#c8301f;color:#fff;font-weight:700;font-size:18px;line-height:1.4;text-align:center;text-decoration:none}
+.go:hover{background:#a6261a}
+.flock{background:#f3e6d2;margin-top:38px;padding:28px 20px 30px}.flock>*{max-width:720px;margin-inline:auto}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:10px;margin-top:14px}
+.row a{color:#2b1620;text-decoration:none;font-weight:700;font-size:14px;line-height:1.35;text-align:center}
+.row canvas{display:block;width:100%;aspect-ratio:1;border-radius:8px;margin-bottom:6px}
+footer{background:#2b1620;color:#fff;padding:20px;font-size:14px;text-align:center}
+:focus-visible{outline:3px solid #0a58ca;outline-offset:3px}
+@media(min-width:860px){.in{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;text-align:left;justify-items:start;padding:44px 32px 20px}.in>div{padding-bottom:20px}#sh{justify-self:center}}
+</style></head>
+<body data-k="en">
+<div class="hero"><canvas id="pt"></canvas><div class="in"><div><p class="who" id="who"></p><div class="era" id="era"></div><h1 id="h"></h1><p class="say" id="say"></p></div><button id="sh" type="button"><canvas width="860" height="740"></canvas></button></div></div>
+<main id="m"></main>
+<div class="flock"><h2 id="fh"></h2><div class="row" id="row"></div></div>
+<footer id="ft"></footer>
+<script>
+/* 金の羊。画面の動きと壁紙の両方で、この1つの絵を使う */
+const GOLD=['#fff3c4','#ffe08a','#ffd34f','#f5b431','#dc8c1c','#a85a10','#3a140a'],HN=['#f0c98a','#d79b55','#a5642c'];let SG=GOLD;
+function curl(c,x,y,r,d,a,k){
+  c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=SG[k];c.fill();
+  c.lineCap='round';c.strokeStyle=SG[Math.min(5,k+2)];c.lineWidth=r*.15;c.beginPath();
+  for(let i=0;i<=34;i++){const u=i/34,q=a+d*u*Math.PI*3.1,z=r*.8*(1-u*.86);const X=x+Math.cos(q)*z,Y=y+Math.sin(q)*z;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();
+  c.strokeStyle=SG[0];c.lineWidth=r*.1;c.beginPath();c.arc(x,y,r*.95,3.5,4.9);c.stroke()}
+function tongue(c,x,y,w,h,lean,col){ // 後ろへ流れる炎
+  c.fillStyle=col;const tx=x+lean,ty=y-h;c.beginPath();c.moveTo(x-w/2,y);
+  c.bezierCurveTo(x-w*1.05,y-h*.34,x-w*.42+lean*.1,y-h*.52,x-w*.5+lean*.45,y-h*.7);c.quadraticCurveTo(x-w*.42+lean*.6,y-h*.88,tx,ty);
+  c.quadraticCurveTo(x+w*.12+lean*.55,y-h*.86,x+w*.2+lean*.42,y-h*.66);c.bezierCurveTo(x+w*.32+lean*.3,y-h*.45,x+w*.95,y-h*.42,x+w/2,y);c.closePath();c.fill()}
+function horn(c,x,y,s){ // s: 向き
+  const P=[];for(let i=0;i<=46;i++){const u=i/46,a=-Math.PI*.62+u*Math.PI*2.35,R=43*(1-u*.62);P.push([x+s*(26+Math.cos(a)*R),y+8+Math.sin(a)*R,20*(1-u*.72)])}
+  c.fillStyle=SG[6];for(const p of P){c.beginPath();c.arc(p[0],p[1],p[2]+3.5,0,7);c.fill()}
+  for(let i=46;i>=0;i--){const p=P[i];c.fillStyle=SG===GOLD?(i%5<1?SG[5]:i%5<3?SG[4]:SG[3]):HN[i%5<1?2:i%5<3?1:0];c.beginPath();c.arc(p[0],p[1],p[2],0,7);c.fill()}}
+function sheep(c,cx,cy,s,t=0,fire=true){
+  c.save();c.translate(cx,cy);c.scale(s,s);c.lineJoin='round';
+  const st=Math.sin(t*6)*.0;
+  // 足
+  const leg=(x,y,a,k)=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle=k&&SG===GOLD?'#7a2c12':SG[6];c.beginPath();c.moveTo(-17,-20);c.lineTo(17,-20);c.lineTo(11,96);c.lineTo(-11,96);c.closePath();c.fill();c.fillStyle=SG[k?4:2];c.beginPath();c.moveTo(-12,92);c.lineTo(12,92);c.lineTo(16,116);c.lineTo(-13,116);c.closePath();c.fill();c.restore()};
+  leg(-88,96,.1,1);leg(96,92,-.42+st,1);
+  if(fire){const w=i=>Math.sin(t*5+i*1.7);
+    [[-138,30,110,196,-92],[-104,-24,104,218,-104],[-34,-62,100,196,-86],[40,-74,84,150,-58],[-140,78,92,130,-120]].forEach(([x,y,W,h,l],i)=>tongue(c,x,y,W,h+w(i)*14,l+w(i+3)*10,'#e4572a'));
+    [[-130,30,72,138,-66],[-98,-14,72,160,-76],[-30,-52,68,142,-62],[40,-64,54,104,-40]].forEach(([x,y,W,h,l],i)=>tongue(c,x,y,W,h+w(i+1)*12,l+w(i+4)*8,'#ff9d2e'))}
+  leg(-124,92,-.06,0);leg(48,98,.05,0);
+  // 毛
+  const B=[];const rows=[[-92,-70,62,5,31],[-54,-128,104,6,35],[-8,-150,134,7,37],[42,-140,132,7,37],[86,-112,104,6,33]];
+  rows.forEach(([y,x0,x1,n,r],j)=>{for(let i=0;i<n;i++)B.push([x0+(x1-x0)*i/(n-1),y+((i*7+j*3)%5-2)*2.4,r+((i+j)%3)*2,(i+j)%2?1:-1,(i*2.1+j)%6.2,[1,2,2,3,3][j]+((i*3+j)%4===0?1:0)])});
+  c.fillStyle=SG[6];for(const b of B){c.beginPath();c.arc(b[0],b[1],b[2]+5,0,7);c.fill()}
+  for(const b of B.reverse())curl(c,...b);
+  // しっぽ
+  c.fillStyle=SG[6];c.beginPath();c.arc(-178,26,29,0,7);c.fill();curl(c,-178,26,24,1,1,2);
+  // 頭
+  const hx=150,hy=-86+Math.sin(t*2.4)*3;
+  c.fillStyle=SG[6];[[-34,-52,31],[2,-68,34],[38,-52,31],[-46,-20,26],[48,-20,26]].forEach(([x,y,r])=>{c.beginPath();c.arc(hx+x,hy+y,r+5,0,7);c.fill()});
+  curl(c,hx-46,hy-20,26,-1,2,3);curl(c,hx+48,hy-20,26,1,1,3);
+  for(const k of[-1,1]){c.save();c.translate(hx+k*50,hy+6);c.rotate(k*.32);c.fillStyle=SG[6];c.beginPath();c.ellipse(k*22,0,40,17,0,0,7);c.fill();c.fillStyle='#ffe9bd';c.beginPath();c.ellipse(k*22,0,35,12.5,0,0,7);c.fill();c.fillStyle='#e8896a';c.beginPath();c.ellipse(k*24,1,22,6,0,0,7);c.fill();c.restore()}
+  const face=(g)=>{c.beginPath();c.moveTo(hx-48-g,hy-26);c.bezierCurveTo(hx-54-g,hy+30,hx-34-g,hy+84+g,hx,hy+86+g);c.bezierCurveTo(hx+34+g,hy+84+g,hx+54+g,hy+30,hx+48+g,hy-26);c.bezierCurveTo(hx+30,hy-62-g,hx-30,hy-62-g,hx-48-g,hy-26);c.closePath();c.fill()};
+  c.fillStyle=SG[6];face(5);c.fillStyle='#fff1cf';face(0);
+  horn(c,hx-44,hy-28,-1);horn(c,hx+44,hy-28,1);
+  curl(c,hx-34,hy-52,29,1,1.4,2);curl(c,hx+38,hy-52,29,-1,1.4,2);curl(c,hx+2,hy-62,33,1,2.2,1);curl(c,hx+2,hy-34,20,-1,.6,2);
+  c.strokeStyle=SG[6];c.lineWidth=5.5;c.lineCap='round';for(const k of[-1,1]){c.beginPath();c.arc(hx+k*25,hy+6,12,Math.PI*1.12,Math.PI*1.88);c.stroke()}
+  c.fillStyle='#ef7d5b';c.globalAlpha=.75;for(const k of[-1,1]){c.beginPath();c.ellipse(hx+k*31,hy+27,10,6.5,0,0,7);c.fill()}c.globalAlpha=1;
+  c.fillStyle='#a8231a';c.beginPath();c.moveTo(hx-13,hy+44);c.quadraticCurveTo(hx,hy+38,hx+13,hy+44);c.quadraticCurveTo(hx+7,hy+55,hx,hy+57);c.quadraticCurveTo(hx-7,hy+55,hx-13,hy+44);c.fill();
+  c.strokeStyle=SG[6];c.lineWidth=3.6;c.beginPath();c.moveTo(hx,hy+57);c.lineTo(hx,hy+63);c.moveTo(hx-13,hy+64);c.quadraticCurveTo(hx-6,hy+72,hx,hy+63);c.quadraticCurveTo(hx+6,hy+72,hx+13,hy+64);c.stroke();
+  c.restore()}
+
+/* 12頭の持ち物。位置は羊の頭(150,-86)が元 */
+const K='#2b1620',rr=(c,x,y,w,h,r,f)=>{c.fillStyle=K;c.beginPath();c.roundRect(x-5,y-5,w+10,h+10,r+4);c.fill();c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()},
+el=(c,x,y,a,b,f,q=0)=>{c.fillStyle=K;c.beginPath();c.ellipse(x,y,a+5,b+5,q,0,7);c.fill();c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,q,0,7);c.fill()},
+ln=(c,w,col,...p)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap=c.lineJoin='round';c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()},
+sh=(c,f,d)=>{const p=new Path2D(d);c.lineJoin='round';c.strokeStyle=K;c.lineWidth=10;c.stroke(p);c.fillStyle=f;c.fill(p)};
+const ITEM=[
+ c=>{sh(c,'#3f6fd8','M88 -150 C104 -236 196 -268 262 -210 C292 -184 300 -150 296 -118 C280 -150 252 -168 214 -150 Z');rr(c,82,-172,136,32,15,'#fff');el(c,296,-104,20,20,'#fff');for(const[x,y]of[[150,-200],[196,-216],[238,-190]])el2(c,x,y,7,'#ffd34f')},
+ c=>{ln(c,14,K,[60,-84],[240,-84]);sh(c,'#7b4fc9','M92 -100 C112 -112 188 -112 208 -100 C216 -78 204 -56 178 -56 C162 -56 158 -68 150 -68 C142 -68 138 -56 122 -56 C96 -56 84 -78 92 -100 Z');for(const k of[-29,29]){c.strokeStyle='#fff';c.lineWidth=5;c.beginPath();c.arc(150+k,-86,12,.25,2.9);c.stroke()}tx(c,'Z',250,-214,54,'#fff');tx(c,'z',290,-262,38,'#fff')},
+ c=>{ln(c,9,'#c8301f',[104,-6],[134,36],[166,36],[196,-6]);sh(c,'#2f9e6b','M104 58 C92 108 112 142 150 142 C188 142 208 108 196 58 Z');rr(c,102,42,96,18,9,'#ffd34f');el(c,143,36,9,9,'#ffd34f');el(c,160,36,9,9,'#ffd34f');for(const[x,y]of[[252,40],[284,86],[238,104]]){el(c,x,y,17,17,'#ffd34f');c.fillStyle='#fff';c.fillRect(x-3.5,y-8,7,16)}},
+ c=>{c.strokeStyle=K;c.lineWidth=9;c.beginPath();c.arc(150,40,26,3.3,6.1);c.stroke();sh(c,'#e23d55','M92 44 L208 44 L220 158 L80 158 Z');el(c,150,102,36,36,'#fff');tx(c,'%',150,104,46,'#e23d55')},
+ c=>{for(const k of[-1,1]){c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.arc(150+k*31,-80,27,0,7);c.fill();c.strokeStyle=K;c.lineWidth=9;c.stroke();sh(c,K,`M${150+k*12} -120 Q${150+k*36} -138 ${150+k*58} -116 L${150+k*56} -106 Q${150+k*36} -122 ${150+k*14} -110 Z`);el2(c,150+k*31,-78,7,K)}el(c,150,-46,19,22,'#f08a5b');sh(c,K,'M150 -24 C132 -34 104 -28 96 -6 C116 -14 136 -4 150 -12 C164 -4 184 -14 204 -6 C196 -28 168 -34 150 -24 Z')},
+ c=>{sh(c,'#fff','M226 -330 L330 -330 Q352 -330 352 -308 L352 -236 Q352 -214 330 -214 L272 -214 L236 -178 L240 -214 L226 -214 Q204 -214 204 -236 L204 -308 Q204 -330 226 -330 Z');for(const k of[-22,22])el2(c,278+k,-284,7,K);c.strokeStyle=K;c.lineWidth=8;c.beginPath();c.arc(278,-272,28,.2,2.94);c.stroke()},
+ c=>{rr(c,82,-10,136,38,18,'#d9402f');sh(c,'#d9402f','M178 22 L222 22 L234 122 L182 122 Z');for(const y of[52,84])ln(c,9,'#fff',[184,y],[224,y]);for(const x of[118,156])ln(c,9,'#fff',[x,-8],[x-6,26]);c.save();c.translate(268,-232);c.rotate(.22);rr(c,-54,-36,108,72,6,'#fff');ln(c,6,K,[-52,-34],[0,6],[52,-34]);el(c,0,6,11,11,'#d9402f');c.restore()},
+ c=>{sh(c,'#2aa6a0','M236 -166 C284 -176 300 -132 288 -88 C282 -44 256 -14 226 -24 C214 -30 214 -46 224 -54 C246 -66 250 -118 236 -130 C224 -138 222 -158 236 -166 Z');c.strokeStyle=K;c.lineWidth=7;c.beginPath();for(let i=0;i<=60;i++){const u=i/60,X=232+u*34+Math.cos(u*31)*13,Y=-16+u*170+Math.sin(u*31)*9;i?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();for(const r of[26,46]){c.strokeStyle='#fff';c.lineWidth=8;c.beginPath();c.arc(300,-150,r,-1.1,.5);c.stroke()}},
+ c=>{el(c,152,-206,50,43,'#ff9a2b');sh(c,'#3f9b4a','M152 -246 C166 -284 206 -286 218 -266 C204 -248 176 -238 152 -246 Z');el2(c,134,-216,5,'#ffc069');el2(c,120,-202,4,'#ffc069');el2(c,140,-190,4,'#ffc069')},
+ c=>{el(c,152,-164,112,24,'#e8c26a');sh(c,'#e8c26a','M94 -172 C96 -256 208 -256 210 -172 Z');sh(c,'#c8301f','M94 -190 L210 -190 L211 -170 L93 -170 Z');c.save();c.translate(-60,-10);rr(c,-52,-48,104,112,20,'#3f7fbf');rr(c,-32,8,64,42,8,'#7fb2e0');rr(c,-22,-70,44,20,10,'#3f7fbf');c.restore()},
+ c=>{ln(c,8,'#fff',[126,-300],[116,-324],[130,-346]);ln(c,8,'#fff',[168,-304],[158,-328],[172,-352]);ln(c,11,K,[196,-246],[266,-318]);ln(c,11,K,[212,-240],[286,-304]);ln(c,5,'#e0a060',[196,-246],[266,-318]);ln(c,5,'#e0a060',[212,-240],[286,-304]);sh(c,'#d9402f','M62 -238 L242 -238 C240 -190 206 -168 152 -168 C98 -168 64 -190 62 -238 Z');el(c,152,-240,90,18,'#f6d99a');el(c,122,-246,20,12,'#fff');c.strokeStyle='#f06a8a';c.lineWidth=4;c.beginPath();c.arc(122,-246,6,0,5);c.stroke();el(c,178,-244,18,11,'#ffb52e');for(let x=78;x<230;x+=30)ln(c,6,'#fff',[x,-212],[x+14,-212],[x+14,-198])},
+ c=>{sh(c,'#fff','M150 -300 C166 -300 232 -202 226 -186 C220 -170 80 -170 74 -186 C68 -202 134 -300 150 -300 Z');rr(c,122,-216,56,42,4,'#24352b');for(const[x,y]of[[148,-272],[130,-244],[172,-246],[100,-200],[200,-200]])el2(c,x,y,3.5,'#dcd6cb');c.save();c.translate(-6,0);el2(c,206,-22,6,'#fff');el2(c,96,-26,5,'#fff');c.restore()}];
+function el2(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function tx(c,t,x,y,s,f){c.save();c.font='900 '+s+'px Hd,serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.strokeStyle=K;c.lineWidth=9;c.strokeText(t,x,y);c.fillStyle=f;c.fillText(t,x,y);c.restore()}
+/* 毛の色: 明るい→暗い5つ。6つ目は線 */
+const WOOL=[['#f4f7ff','#dfe7fb','#c6d4f5','#a9bdec','#8aa3dc','#6a84c4'],['#fbf4ff','#eadcfb','#d6c0f3','#bfa1e8','#a583d8','#8664bd'],['#f1fbf0','#d5f0d3','#b4e0b3','#8fcb91','#6cb271','#4b9152'],['#fff1f3','#ffd6dd','#ffb8c4','#fa97a8','#ea7389','#c9526a'],['#fffdf6','#fff6df','#fdeac0','#f3d79b','#dfb972','#bb9350'],['#f0fcff','#cff2fa','#a8e3f0','#7ccfe2','#52b3cb','#3390a9'],['#fffefb','#fbf5ec','#f0e6d8','#e0d1bd','#c8b399','#a48d72'],['#e9fbf6','#c4f0e3','#98dfcc','#6cc8b1','#47ab94','#2e8973'],['#fff6ea','#ffe5c6','#ffd09b','#fbb56c','#ea9645','#c4742a'],['#f3f6fa','#dbe3ec','#bccada','#99adc3','#7990a9','#5a718b'],['#fff3e9','#f6d9c2','#e6b792','#cf9567','#b27648','#8b5730'],['#ffffff','#f7f6f3','#e9e6e0','#d5d0c7','#bab3a7','#968e81']];
+const BG=[['#1d2b57','#2b3f7a'],['#4a2f7d','#6143a0'],['#0f6a4c','#16835f'],['#ffd34f','#ffde7d'],['#e4572a','#f0703f'],['#ffb3c1','#ffc6d1'],['#c8301f','#d94634'],['#ffe08a','#ffeaae'],['#2d7f86','#3a969d'],['#8fd0f0','#aadef6'],['#5b1d33','#742a43'],['#f07a2a','#ff9444']];
+const DARK=[0,1,2,4,6,8,10,11];                    // 白い字にする地の色
+function pat(c,k,W,H,col){c.strokeStyle=c.fillStyle=col;c.lineWidth=5;const q=k%6;
+ if(q===0)for(let i=0;i<90;i++){const x=(i*397)%W,y=(i*251)%H,r=3+(i%4)*2.5;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ if(q===1)for(let j=-1;j<H/60+1;j++)for(let i=-1;i<W/120+1;i++)for(const r of[56,38,20]){c.beginPath();c.arc(i*120+(j%2?60:0),j*60+60,r,Math.PI,0);c.stroke()}
+ if(q===2){const s=90;for(let y=0;y<H;y+=s)for(let x=(y/s%2)*s;x<W;x+=s*2)c.fillRect(x,y,s,s)}
+ if(q===3)for(let i=-H;i<W;i+=70){c.lineWidth=26;c.beginPath();c.moveTo(i,H);c.lineTo(i+H,0);c.stroke()}
+ if(q===4)for(let a=0;a<24;a+=2){c.beginPath();c.moveTo(W/2,H*.5);c.arc(W/2,H*.5,H,a*Math.PI/12,(a+1)*Math.PI/12);c.fill()}
+ if(q===5)for(let y=40;y<H;y+=110)for(let x=(y/110|0)%2?20:75;x<W;x+=110){c.beginPath();c.arc(x,y,20,0,7);c.fill()}}
+function one(c,k,x,y,s){SG=k<12?[...WOOL[k],K]:GOLD;sheep(c,x,y,s,0,k>11);c.save();c.translate(x,y);c.scale(s,s);if(k<12)ITEM[k](c);c.restore();SG=GOLD}
+
+/* 足した3つの持ち物: 12=ヘルメット 13=「未」の札 14=えんぴつ */
+const PEN=(c)=>{c.save();c.translate(262,-190);c.rotate(.5);rr(c,-15,-86,30,122,3,'#ffd34f');rr(c,-15,-112,30,26,6,'#f28aa0');sh(c,'#f6dcb4','M-15 38 L15 38 L0 78 Z');c.fillStyle=K;c.beginPath();c.moveTo(-6,62);c.lineTo(6,62);c.lineTo(0,78);c.fill();c.restore()};
+const HAT=(c)=>{sh(c,'#ffd34f','M70 -158 C72 -262 228 -262 230 -158 Z');sh(c,'#ffd34f','M52 -164 L248 -164 Q256 -146 240 -142 L60 -142 Q44 -146 52 -164 Z');sh(c,'#ffe48c','M134 -246 L166 -246 L168 -166 L132 -166 Z');ln(c,8,K,[84,-140],[106,-30],[136,10],[164,10],[194,-30],[216,-140])};
+const FUDA=(c)=>{ln(c,8,'#c8301f',[112,-6],[150,34],[188,-6]);rr(c,98,34,104,118,8,'#fffaf0');c.save();c.font='900 82px "Zen Old Mincho",Hd,serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#c8301f';c.fillText('未',150,95);c.restore()};
+ITEM.push(HAT,FUDA,PEN);
+/* k=持ち物, w=毛の色 */
+function draw(c,k,w,x,y,s){SG=[...WOOL[w],K];sheep(c,x,y,s,0,false);c.save();c.translate(x,y);c.scale(s,s);ITEM[k](c);c.restore();SG=GOLD}
+
+const D={
+youtube:{name:'AIビヨンドゼロ',item:8,wool:8,bg:'#c8301f',pat:'#d94634',ink:'#fff',ac:'#ffd34f',p:1,
+ say:'パソコンが苦手な僕が、AIに頼んで、転んで。\n今年も、全部見せます。',
+ q:'では、令和18年は西暦何年？',a:['2034年','2036年','2038年'],ok:1,
+ why:'覚え方は「れいわ＝018」。令和の年に18を足すと、西暦の下2けたです。9＋18＝27で、今年は2027年。18＋18＝36で、2036年。',
+ go:['動画の頼み方と、無料の診断へ','https://ta0924to-bit.github.io/links/#ja']},
+jitsuroku:{name:'AIにぜんぶ任せてみた',item:13,wool:11,bg:'#1d2b57',pat:'#2b3f7a',ink:'#fff',ac:'#ffd34f',p:0,
+ say:'まだまだ、途中です。\nうまくいかない日も、画面ごと見せます。',
+ q:'ひつじ年の「未」。もう1つの読み方は？',a:['まだ','すぐ','もう'],ok:0,
+ why:'「未」は「まだ」「いまだ」とも読みます。未完成の未です。まだ途中の僕には、ぴったりの年でした。',
+ go:['実録のチャンネルへ','https://www.youtube.com/@ai-zenbu-makasete']},
+note:{name:'ビヨンド企画のnote',item:14,wool:6,bg:'#0f6a4c',pat:'#16835f',ink:'#fff',ac:'#ffd34f',p:2,
+ say:'やってみたことを、今年も1つずつ書きます。\n読んだら1つ、試せるように。',
+ q:'「大きい羊」からできたと言われる漢字は？',a:['群','犬','美'],ok:2,
+ why:'「羊」の下に「大」で、美。大きな羊は、神様に供えるりっぱな物だったから、と言われています。ほかの説もあります。',
+ go:['noteの記事へ','https://note.com/lofty_pansy8625']},
+genba:{name:'現場の人のAI',item:12,wool:4,bg:'#f07a2a',pat:'#ff9444',ink:'#2b1620',ac:'#fffaf0',p:3,
+ say:'昼は現場、夜はAI。\n今年も、ご安全に。',
+ q:'昔の時計の「未の刻」は、いつ？',a:['朝の7時から9時','昼の1時から3時','夜の9時から11時'],ok:1,
+ why:'昼めしのあと、いちばん眠いころです。このころを「八つ刻」とも呼んで、3時の「おやつ」の名前のもとになりました。',
+ go:['あなたは何タイプの親方？(無料の診断)','https://ta0924to-bit.github.io/oyakata/']},
+line:{name:'ビヨンド企画のLINE',item:5,wool:3,bg:'#ffb3c1',pat:'#ffc6d1',ink:'#2b1620',ac:'#c8301f',p:5,
+ say:'友だちになってくれて、ありがとうございます。\nAIで困ったら、いつでも送ってください。',
+ q:'599年、羊2頭と一緒に日本へ贈られた動物は？',a:['ラクダ','ゾウ','ライオン'],ok:0,
+ why:'日本書紀に、百済の国からラクダ、ロバ、羊2頭、白いキジが贈られたとあります。1400年以上前の、にぎやかな贈り物です。',
+ go:['おみくじを1枚引く(無料)','https://ta0924to-bit.github.io/links/omikuji/#ja']},
+en:{name:'AI Beyond',en:1,item:9,wool:9,bg:'#2d7f86',pat:'#3a969d',ink:'#fff',ac:'#ffd34f',p:1,
+ say:'“Ah-keh-mash-teh oh-meh-deh-toh.”\nSay it to a Japanese friend today.',
+ go:['Pull a free New Year fortune','https://ta0924to-bit.github.io/links/omikuji/#en']}};
+const ORD=['youtube','jitsuroku','note','genba','line','en'];
+
+{
+const PRE=false,$=i=>document.getElementById(i),mk=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+// 1/16からは「明けまして」を外す
+const late=Date.now()>=Date.parse('2027-01-16T00:00:00+09:00');
+const ERA=[['Reiwa',2019,'the current era'],['Heisei',1989,''],['Shōwa',1926,''],['Taishō',1912,'']];
+const eraOf=y=>ERA.filter((e,i)=>y>=e[1]&&(i===0||y<=ERA[i-1][1])).map(e=>e[0]+' '+(y-e[1]+1));
+const url=k=>PRE?'#'+k:(document.body.dataset.k==='youtube'?'':'../')+(k==='youtube'?'':k+'/');
+function show(k){
+  const d=D[k],en=!!d.en,r=document.documentElement;
+  r.lang=en?'en':'ja';r.style.setProperty('--bg',d.bg);r.style.setProperty('--ink',d.ink);r.style.setProperty('--ac',d.ac);r.style.setProperty('--on',d.ac==='#c8301f'?'#fff':'#2b1620');document.body.classList.toggle('en',en);
+  $('who').textContent=en?'AI Beyond, from Japan':d.name;
+  $('era').textContent=en?'2027 = Reiwa 9 in Japan':'令和9年 ひつじ年';
+  $('h').textContent=en?(late?'Have a good Year of the Sheep':'Happy New Year from Japan'):(late?'今年もよろしくお願いします':'明けまして\nおめでとうございます');$('h').style.whiteSpace='pre-line';
+  $('say').textContent=(en||late?'':'今年もよろしくお願いします。\n')+d.say;
+  const c=$('sh').firstChild.getContext('2d');c.clearRect(0,0,860,740);draw(c,d.item,d.wool,370,462,1.3);
+  $('sh').setAttribute('aria-label',en?'A sheep. Tap to make it hop':'ひつじ。押すとはねます');
+  const pc=$('pt'),h=pc.parentNode;pc.width=h.clientWidth;pc.height=h.clientHeight;pat(pc.getContext('2d'),d.p,pc.width,pc.height,d.pat);
+  const m=$('m');m.replaceChildren();
+  if(en){
+    m.append(mk('h2','What year were you born, in Japan?'));
+    m.append(mk('p','Japan has a second way to count years. A new count starts with each new emperor. The current one, Reiwa, began in 2019, so 2027 is Reiwa 9.'));
+    const w=mk('div',null,'pick'),s=mk('select');s.id='yr';s.setAttribute('aria-label','Your birth year');s.append(new Option('Pick your birth year',''));for(let y=2027;y>=1920;y--)s.append(new Option(y,y));w.style.margin='18px 0';w.append(s);
+    const o=mk('div',null,'why');o.hidden=true;o.setAttribute('aria-live','polite');
+    s.onchange=()=>{const y=+s.value;if(!y){o.hidden=true;return}const e=eraOf(y),an=['Monkey','Rooster','Dog','Boar','Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Sheep'][y%12];o.hidden=false;o.replaceChildren(mk('b','You were born in '+e.slice().reverse().join(' or ')+'.'),mk('p',(e.length>1?'The era changed during that year, so it depends on your birthday. ':'')+'In Japan, your animal is the '+an+'.'+(an==='Sheep'?' This is your year!':'')))};
+    m.append(w,o);
+    const n=mk('p','Japan moved New Year to January 1, so the Year of the Sheep has already started here.');n.style.marginTop='18px';m.append(n);
+  }else{
+    m.append(mk('h2',d.q));const g=mk('div',null,'ans'),o=mk('div',null,'why');o.hidden=true;o.setAttribute('aria-live','polite');
+    d.a.forEach((t,i)=>{const b=mk('button',t);b.type='button';b.onclick=()=>{[...g.children].forEach((x,j)=>x.className=j===d.ok?'ok':'no');o.hidden=false;o.replaceChildren(mk('b',i===d.ok?'正解です。':'おしい。答えは「'+d.a[d.ok]+'」です。'),mk('p',d.why));if(i===d.ok)hop()};g.append(b)});
+    m.append(g,o);
+  }
+  const a=mk('a',d.go[0],'go');a.href=d.go[1];m.append(a);
+  $('fh').textContent=en?'Five more sheep (in Japanese)':'ほかのひつじも、あいさつしています';
+  $('row').replaceChildren(...ORD.filter(x=>x!==k).map(x=>{const e=D[x],l=mk('a'),v=mk('canvas');v.width=v.height=240;const q=v.getContext('2d');q.fillStyle=e.bg;q.fillRect(0,0,240,240);draw(q,e.item,e.wool,112,140,.4);l.href=url(x);l.append(v,document.createTextNode(e.name));return l}));
+  $('ft').textContent=en?'AI Beyond / Beyond Kikaku, Japan':'ビヨンド企画';
+}
+const hop=()=>{const b=$('sh');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')};
+$('sh').onclick=hop;
+const cur=()=>PRE&&D[location.hash.slice(1)]?location.hash.slice(1):document.body.dataset.k;
+const go=()=>show(cur());go();if(PRE)addEventListener('hashchange',()=>{go();scrollTo(0,0)});
+document.fonts&&document.fonts.load('900 82px "Zen Old Mincho"','未').then(go).catch(()=>{});
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{const p=$('pt'),h=p.parentNode;if(p.width!==h.clientWidth||p.height!==h.clientHeight){const d=D[cur()];p.width=h.clientWidth;p.height=h.clientHeight;pat(p.getContext('2d'),d.p,p.width,p.height,d.pat)}},150)});
+}
+</script></body></html>
