@@ -64,6 +64,145 @@ footer p+p{margin-top:8px}
 <div class="sign"><h1>AIビヨンドゼロ</h1><p>パソコンが苦手な僕が、AIに頼んでやってみたことを、失敗も全部見せています。</p></div></div>
 <nav aria-label="ことば"><a href="#ja" aria-current="page">日本語</a><a href="#en" lang="en">English</a></nav></header>
 <main>
+<!-- 悩みから選ぶ入口 ここから。教材を足す時は下の NAYAMI の u と from だけ直す -->
+<style>
+#nayami .nb{display:inline-block}
+#nayami .lead{margin-bottom:14px}
+#nayami details{border:2px solid var(--line);border-radius:4px;margin-top:10px;background:var(--bg)}
+#nayami details[open]{border-color:var(--ink)}
+#nayami summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:12px;align-items:center;min-height:64px;padding:12px 16px;cursor:pointer;font-size:18px;font-weight:700;line-height:1.45;list-style:none}
+#nayami summary::-webkit-details-marker{display:none}
+#nayami summary::after{content:"";width:12px;height:12px;border:solid var(--r);border-width:0 3px 3px 0;transform:rotate(45deg);justify-self:center;margin-top:-6px}
+#nayami details[open]>summary::after{transform:rotate(-135deg);margin-top:6px}
+#nayami summary:hover{background:var(--pan)}
+#nayami .in{padding:2px 16px 20px}
+#nayami h3{font-size:17px;line-height:1.5;margin:22px 0 8px}
+#nayami .in>h3:first-child{margin-top:6px}
+#nayami .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#nayami button{width:100%;font:inherit;font-weight:700;line-height:1.4;min-height:52px;padding:8px 12px;border-radius:6px;cursor:pointer;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
+#nayami button:hover{background:var(--pan)}
+#nayami button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#nayami .ans{margin-top:10px}
+#nayami pre{margin:0;padding:16px;background:var(--pan);border-radius:6px;font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+#nayami button.cp{width:100%;margin-top:10px;border-color:var(--r);background:var(--r);color:#fff}
+#nayami button.cp:hover{background:#a93112}
+</style>
+<section id="nayami"><h2><span class="nb">いちばん困っているのは、</span><span class="nb">どれですか？</span></h2>
+<p class="lead">1つ押すと、今日ためせる1手が出ます。無料で、登録も要りません。</p>
+
+<details name="nayami"><summary>AIに何を頼むか、思いつかない</summary><div class="in">
+<h3>クイズ。先に決めるのは、どっち？</h3>
+<div class="two" data-q="0"><button type="button">困っていること</button><button type="button">使うAI</button></div>
+<p class="ans" role="status" hidden>「困っていること」です。食べたい物が決まると、お店は選べます。AIも同じです。</p>
+<h3>今日の1手。AIの方から、聞いてもらう</h3>
+<pre>AIに頼めることを、一緒に見つけてください。
+質問は1つずつ、全部で3つです。私の返事を待ってから、次へ進んでください。
+
+1 毎週くり返していること
+2 その中で、いちばん面倒なこと
+3 使っている物(スマホか、パソコン)
+
+最後に、今日5分でためせることを、1つだけ教えてください。
+名前、住所、会社の名前は聞かないでください。</pre><button type="button" class="cp">この文をコピー</button>
+<div data-p="kyoushuu"><h3>つぎに頼むことが、いつも思いつかないなら</h3><a class="go"><b>なぜ、AIを開いても、何も書けずに閉じてしまうのか？</b><span>7日分と、困りごと12こ分の「次の一言」。先生になる文は、無料の所で出ます</span><em>1,980円</em></a></div>
+<div data-f="kyoushuu"><h3>もう少し、手を引いてほしいなら</h3><a class="go" href="https://ai-kyoushuujo.pages.dev/"><b>はじめてのAI教習所</b><span>困りごとを選ぶと、1手ずつ教える先生の文が出ます</span><em>無料</em></a></div>
+</div></details>
+
+<details name="nayami"><summary>現場から帰ると、もう動けない</summary><div class="in">
+<h3>クイズ。疲れた夜、AIに頼む時に使うのは？</h3>
+<div class="two" data-q="1"><button type="button">ゆび</button><button type="button">声</button></div>
+<p class="ans" role="status" hidden>おすすめは「声」です。キーボードのマイクを押せば、寝ころんだままでも頼めます。</p>
+<h3>今日の1手。明日の段取りを、しゃべって3行に</h3>
+<pre>明日の仕事の段取りを、手伝ってください。
+短い質問を1つずつ、全部で3つしてください。私は、しゃべって答えます。
+最後に、朝やることを3行にしてください。
+私が言っていないことは、足さないでください。
+人の名前、会社の名前、住所は聞かないでください。</pre><button type="button" class="cp">この文をコピー</button>
+<div data-p="hon"><h3>明日の夜も、続けてみたくなったら</h3><a class="go"><b>現場から帰って5分。AIにしゃべるだけ</b><span>スマホだけ、7つの夜の手引き。夜1と夜2は、無料で全部読めます</span><em>3,980円</em></a></div>
+<div data-f="hon"><h3>自分に合う「夜の5分」を知りたいなら</h3><a class="go" href="https://ta0924to-bit.github.io/oyakata/"><b>あなたは何タイプの親方？</b><span>4つの質問に答えるだけ</span><em>無料</em></a></div>
+</div></details>
+
+<details name="nayami"><summary>同じ数字を、何度も打っている</summary><div class="in">
+<h3>クイズ。表にする前に、先に決めると楽なのは？</h3>
+<div class="two" data-q="0"><button type="button">列の名前</button><button type="button">表の色</button></div>
+<p class="ans" role="status" hidden>「列の名前」です。入れる場所が先に決まると、あとは順番に言うだけになります。</p>
+<h3>今日の1手。レシート1枚を、声で表に</h3>
+<pre>私がレシートを読み上げます。表にしてください。
+列は「日付」「品物」「値段」の3つです。
+
+- 聞き取れない所は、作らずに「？」と書く
+- 私が「終わり」と言ったら、値段を全部足す
+- 最後に「紙の合計と同じですか？」と聞く
+
+準備ができたら「どうぞ」とだけ言って、待ってください。</pre><button type="button" class="cp">この文をコピー</button>
+<p class="mini">AIは、足し算や聞き取りをまちがえることがあります。最後に紙の合計と見くらべてください。</p>
+<div data-p="hyo"><h3>毎日のことだから、道具がほしくなったら</h3><a class="go"><b>打たない表</b><span>しゃべるか、写真をとると、Excelの表になる道具つき。できないことは、無料の所に全部書いてあります</span><em>1,980円</em></a></div>
+<div data-f="hyo"><p class="mini">この困りごとに合う教材は、まだ出していません。上の1手だけで大丈夫です。</p></div>
+</div></details>
+
+<details name="nayami"><summary>毎日の作業を、自動にしたい</summary><div class="in">
+<h3>クイズ。最初に自動にするなら、どっち？</h3>
+<div class="two" data-q="1"><button type="button">いちばん大きい仕事</button><button type="button">いちばん小さい仕事</button></div>
+<p class="ans" role="status" hidden>「いちばん小さい仕事」です。うまくいかなくても、すぐ元に戻せます。</p>
+<h3>今日の1手。作る前に、できるかを見てもらう</h3>
+<pre>パソコンで毎日している作業を、自動にできるか見てください。
+私の作業: (ここに1行で書く)
+
+- まだ何も作らないでください
+- 分からないことは、1つずつ、3つまで聞いてください
+- 「できる所」「人がやる所」「気をつける所」に分けてください
+- 使うサービスの決まりで、だめな所があれば教えてください
+- 最後に、最初の小さい1歩を1つだけ書いてください</pre><button type="button" class="cp">この文をコピー</button>
+<div data-p="tebiki"><h3>自分で動かす所まで、やってみたくなったら</h3><a class="go"><b>手引き「知識ゼロから30日」</b><span>AIに頼んで、自動で動く物を作る順番。1日に1つだけ。第2章の前半まで、無料で読めます</span><em>4,980円</em></a></div>
+</div></details>
+
+<details name="nayami"><summary>Claude Codeが、途中で止まる</summary><div class="in">
+<h3>クイズ。エラーが出た。AIに渡すのは、どっち？</h3>
+<div class="two" data-q="0"><button type="button">出た文を、そのまま</button><button type="button">自分でまとめた文</button></div>
+<p class="ans" role="status" hidden>「出た文を、そのまま」です。読めない英語の中に、直す手がかりが入っています。パスワードや鍵だけは消してください。</p>
+<h3>今日の1手。直す前に、先に見せてもらう</h3>
+<pre>下のエラーを見てください。
+
+- 先に、原因を1行で教える
+- 直す前に、何を変えるかを3行で見せて、私の返事を待つ
+- 今動いている所は、変えない
+- 直したら、もう1回動かして、結果を見せる
+
+出た文: (ここに、そのまま貼る)</pre><button type="button" class="cp">この文をコピー</button>
+<div data-p="hina"><h3>毎回、文を考えるのが面倒になったら</h3><a class="go"><b>Claude Codeへの頼み方ひな型20</b><span>毎日動かす時、次の日に続ける時、片づける時。貼るだけの文が20個</span><em>500円</em></a></div>
+</div></details>
+
+<details name="nayami"><summary>どれも、ちがう</summary><div class="in">
+<p>それなら、ぴったりの教材は、まだありません。買わなくて大丈夫です。</p>
+<p class="mini">下の「無料の診断」と「動画の頼み方」は、だれでも使えます。合いそうな物があれば、そちらをどうぞ。</p>
+</div></details>
+
+<p class="mini">文は、ChatGPT、Gemini、Claudeのどれかに貼ります(「Claude Codeが、途中で止まる」の文だけは、Claude Codeに貼ります)。値段が付いている物は、ビヨンド企画が作って売っている教材です。押した答えは、どこにも送りません。</p>
+<script>
+{
+/* u=記事のアドレス(空なら出ない)、from=見せ始める日時。出なかった日は u を空に戻す */
+const NAYAMI={
+hon:{u:"",from:"2027-01-04T20:30:00+09:00"},
+hyo:{u:"",from:"2027-01-05T21:30:00+09:00"},
+kyoushuu:{u:"",from:"2027-01-08T21:30:00+09:00"},
+tebiki:{u:"https://note.com/lofty_pansy8625/n/n10a59d77666b"},
+hina:{u:"https://note.com/lofty_pansy8625/n/nb3d6b8b2bda1"}};
+const box=document.getElementById('nayami'),all=s=>box.querySelectorAll(s);
+const draw=now=>{for(const k in NAYAMI){const p=NAYAMI[k],on=!!p.u&&!(p.from&&now<Date.parse(p.from));
+ for(const e of all(`[data-p=${k}]`)){e.hidden=!on;if(on)e.querySelector('a').href=p.u}
+ for(const e of all(`[data-f=${k}]`))e.hidden=on}};
+draw(Date.now());
+for(const q of all('[data-q]')){const b=[...q.children],a=q.nextElementSibling;
+ b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>y.setAttribute('aria-pressed',i===j));
+  a.dataset.t||=a.textContent;a.hidden=false;a.textContent=(i===+q.dataset.q?'当たり。':'おしい。')+a.dataset.t})}
+for(const c of all('.cp'))c.onclick=async()=>{const e=c.previousElementSibling;let ok=false;
+ try{await navigator.clipboard.writeText(e.textContent);ok=true}catch{const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}
+ c.textContent=ok?'コピーしました。AIに貼ってください':'文を選びました。長押しでコピーしてください';setTimeout(()=>c.textContent='この文をコピー',3000)};
+/*PREVIEW*/
+}
+</script>
+</section>
+<!-- 悩みから選ぶ入口 ここまで -->
 <section><h2>福井で飲んだ帰りに</h2>
 <a class="go top" href="https://beyond-daikou.pages.dev/"><b>来たよ。運転代行に、すぐ電話</b></a>
 </section>
@@ -101,7 +240,8 @@ footer p+p{margin-top:8px}
 <a class="go" href="https://note.com/lofty_pansy8625/n/n10a59d77666b"><b>手引き「知識ゼロから30日」</b><span>AIに頼んで、自動で動く物を作る手順。第2章の前半まで無料で読めます</span><em>4,980円</em></a>
 </section>
 <section><h2>聞きたいことがある人へ</h2>
-<a class="go note" href="https://lin.ee/TQfGlyP"><b>LINEで聞く</b><span>ビヨンド企画の公式アカウントです</span><em>LINE</em></a>
+<a class="go note" href="https://note.com/lofty_pansy8625/message"><b>noteで聞く</b><span>noteにログインすると送れます</span><em>note</em></a>
+<a class="go note" href="https://lin.ee/TQfGlyP"><b>LINEの友だちになる</b><span>ビヨンド企画の公式アカウントです。お知らせが届きます</span><em>LINE</em></a>
 </section>
 <section><h2>紹介の棚</h2>
 <a class="go" rel="sponsored nofollow noopener" href="https://beyond-tana.pages.dev/"><b>【PR】紹介の棚</b><span>調べた道具の紹介リンク（広告）をまとめたページです</span><em>広告</em></a>
