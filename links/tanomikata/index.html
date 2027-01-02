@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>動画の「頼み方」をそのまま貼る</title>
-<meta name="description" content="AIビヨンドゼロの動画で使った、AIへの頼み方の文です。コピーして貼るだけ。無料です。">
+<meta name="description" content="AIビヨンドゼロの動画の話を、自分の仕事で試すための、AIへの頼み方の文です。コピーして貼るだけ。無料です。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Yusei+Magic&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141a17);--ink:light-dark(#16201b,#eef3ef);--sub:light-dark(#4d5a53,#b3c0b8);--pan:light-dark(#e6efe9,#1f2924);--line:light-dark(#9fb0a6,#4c5b53);--g:#17553f;--r:#c93d19}
@@ -54,34 +54,140 @@ footer p+p{margin-top:8px}
 pre{margin:14px 0 0;padding:16px;background:var(--pan);border-radius:6px;font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
 button{font:inherit;font-weight:700;min-height:52px;width:100%;margin-top:10px;border:0;border-radius:6px;background:var(--r);color:#fff;cursor:pointer}button:hover{background:#a93112}
 .back{display:inline-block;margin-top:26px;min-height:44px;color:var(--ink)}
+
+.pick{list-style:none;margin:0;padding:0}
+details{border:2px solid var(--line);border-radius:4px;margin-top:10px}
+summary{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:12px;align-items:center;min-height:64px;padding:12px 16px;cursor:pointer;font-size:18px;font-weight:700;line-height:1.45;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg);justify-self:center;margin-top:-6px}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:6px}
+details[open]{border-color:var(--ink)}summary:hover{background:var(--pan)}
+.in{padding:4px 16px 18px}.in p+p{margin-top:8px}.in .ng{margin-bottom:0}
+.src{color:var(--sub);font-size:15px;margin-top:12px}
+.sm{color:var(--sub);font-size:15px;margin-top:10px}
 </style></head><body>
 <header class="head"><div><h1>動画の「頼み方」を、<br>そのまま貼る</h1><p>赤いボタンでコピーして、いつものAIに貼るだけ。無料です。</p></div></header>
 <main>
-<section class="c"><p class="k">こう頼んだら 第3回</p><h2>「途中で止めずに最後まで」と頼んだら、最後まで進んだ</h2><p>コツは、「最後まで」の1文と、守ってほしいことを一緒に書くこと。止まってほしい所だけ、先に決めておきます。</p>
-<pre id="p3">(ここに、やりたいことを1〜3行で書く)
+<section><h2>あなたが見た動画は、どれですか？</h2>
+<!-- 新しい動画の分は、この下のいちばん上に足す -->
+<details name="d" id="okyaku"><summary>AIのお客さんに「警察呼びますよ」と言われた話</summary><div class="in"><p>AIにお客さんの役を頼んで、断られる練習をします。怒らせずに5回話せたら、あなたの勝ちです。何回目で機嫌がなおるでしょう？</p>
+<pre id="p-okyaku">あなたは、私の店に来たお客さんの役です。
+私の仕事: 〇〇
+お客さんの悩み: 値段が高いと思っている
+
+最初は「ちょっと高いね」とだけ言ってください。
+私がしつこいと、だんだん怒ってください。納得できたら、機嫌をなおしてください。
+1回に話すのは、1文か2文だけ。話したら、必ず私の返事を待ってください。
+
+私の5回目の返事のあとは、すぐ役をやめて、次の3つを教えてください。
+1 よかった返事を1つ
+2 直すとよい返事を1つ
+3 その返事の言いかえ</pre><button type="button" data-for="p-okyaku">この文をコピー</button></div></details>
+<details name="d" id="gazou"><summary>無料の画像AI10個。仕事のチラシに使っていいの？</summary><div class="in"><p>絵を作る前に、使ってよい条件を見ます。AIの答えだけで決めず、最後は会社のページを自分の目で見てください。</p>
+<pre id="p-gazou">AIで作った絵を、仕事のチラシに使いたいです。
+使うAIの名前: 〇〇
+使う形: 無料のまま
+
+1 使ってよいかを決める前に、見る所を3つ教えてください
+2 そのAIの会社の、決まりが書いてあるページの名前を教えてください。調べられるなら、そのページを見てください
+3 名前に自信がない所、確かめられない所は「分からない」と書いてください
+
+確かめずに「使えます」と言わないでください。</pre><button type="button" data-for="p-gazou">この文をコピー</button></div></details>
+<details name="d" id="zaratsuki"><summary>暗い現場の写真のザラつきを、AIで消す話</summary><div class="in"><p>消しすぎると、のっぺりした写真になります。動画のコメントで教わりました。弱めにかけて、元の写真と見比べます。</p>
+<pre id="p-zaratsuki">暗い現場で撮った写真の、ザラつきを減らしたいです。
+使っている物: 〇〇 (スマホの名前か、写真のアプリの名前)
+
+やり方を、1回に1つずつ教えてください。
+私が「できた」と言ったら、次を教えてください。
+最後に、のっぺりした写真にしないコツを1つ教えてください。</pre><button type="button" data-for="p-zaratsuki">この文をコピー</button><p class="sm">写真に、お客さんの家の表札や車のナンバーが写っていないか、先に見てください。</p></div></details>
+<details name="d" id="kigou"><summary>記号4つで、AIへの指示が整理できる話</summary><div class="in"><p># は見出し、- は条件、( ) は補足、** は一番大事な所。4つ全部入れた見本です。どこにあるか、さがしてみてください。</p>
+<pre id="p-kigou"># お願い
+お客さんに送る、日にちの変更の文を作ってください
+(雨で、工事の始まりが1日のびました)
+
+# 条件
+- 3行まで
+- かたすぎない言い方
+- ここに書いていないことは足さない
+- **新しい日にちを、1行目に書く**
+
+新しい日にち: 〇月〇日</pre><button type="button" data-for="p-kigou">この文をコピー</button></div></details>
+<details name="d" id="saigo"><summary>「途中で止めずに最後まで」と頼んだら、最後まで進んだ</summary><div class="in"><p>コツは、「最後まで」の1文と、守ってほしいことを一緒に書くこと。止まってほしい所だけ、先に決めておきます。</p>
+<pre id="p-saigo">(ここに、やりたいことを1〜3行で書く)
 途中で確認を挟まず、最後まで進めて、最後にまとめて報告してください。
 - 今動いている物は変えないこと: (物の名前を書く)
 - ファイルは消さないこと
 - 公開する、送る、お金がかかることは、やる前に私に聞くこと
-- 確認を全部飛ばす設定は入れないこと</pre><button type="button" data-for="p3">この文をコピー</button></section>
-<section class="c"><p class="k">こう頼んだら 第2回</p><h2>「全部自動でやって」と頼んだら、作る前に止められた</h2><p class="ng">止められた頼み方(短くまとめた物): 3つのAIに自動でお題を送って、答えのスクショまで撮る仕組みを作って</p><p>なぜ止められたのか？ 答えは、使うサービスの決まり(規約)に関わるからです。アカウントが止まるおそれがありました。最後の3行を足して、先に教えてもらう形にします。</p>
-<pre id="p0">(ここに、やりたいことを1〜3行で書く)
+- 確認を全部飛ばす設定は入れないこと</pre><button type="button" data-for="p-saigo">この文をコピー</button></div></details>
+<details name="d" id="zenbu"><summary>「全部自動でやって」と頼んだら、作る前に止められた</summary><div class="in"><p class="ng">止められた頼み方(短くまとめた物): 3つのAIに自動でお題を送って、答えのスクショまで撮る仕組みを作って</p><p>なぜ止められたのか？ 答えは、使うサービスの決まり(規約)に関わるからです。アカウントが止まるおそれがありました。最後の3行を足して、先に教えてもらう形にします。</p>
+<pre id="p-zenbu">(ここに、やりたいことを1〜3行で書く)
 - 使うサービスの規約の範囲で作ること
 - 規約に関わりそうな所は、作る前に止めて、理由を教えること
-- 自動でできない所は、人がやる手順を1つずつ書くこと</pre><button type="button" data-for="p0">この文をコピー</button></section>
-<section class="c"><p class="k">こう頼んだら 第1回</p><h2>「英語も足して」と頼んだら、次の日から海外向けになった</h2><p>コツは最後の1文です。壊してほしくない物を先に言うと、今動いている所はそのまま残ります。</p>
-<pre id="p1">日本語の投稿はそのままにして、英語のタイトル・説明文・字幕も足して。英語で失敗しても日本語の投稿は止めないこと。</pre><button type="button" data-for="p1">この文をコピー</button></section>
-<section class="c"><p class="k">おまけ</p><h2>頼んだのに、思った物と違った時に</h2><p>「違う」だけでは伝わりません。どこが違うかを1つだけ書きます。</p>
-<pre id="p2">今の結果は、思っていた物と違います。
+- 自動でできない所は、人がやる手順を1つずつ書くこと</pre><button type="button" data-for="p-zenbu">この文をコピー</button></div></details>
+<details name="d" id="eigo"><summary>「英語も足して」と頼んだら、次の日から海外向けになった</summary><div class="in"><p>コツは最後の1文です。壊してほしくない物を先に言うと、今動いている所はそのまま残ります。</p>
+<pre id="p-eigo">日本語の投稿はそのままにして、英語のタイトル・説明文・字幕も足して。英語で失敗しても日本語の投稿は止めないこと。</pre><button type="button" data-for="p-eigo">この文をコピー</button></div></details>
+<details name="d" id="gijiroku"><summary>AIの議事録に、だれも言っていない言葉がまざる話</summary><div class="in"><p>長い録音をAIで文字にすると、だれも言っていない言葉がまざることがあります。2つのAIで文字にして、違う所だけ聞き直します。</p>
+<pre id="p-gijiroku">同じ録音を、2つのAIで文字にしました。くらべてください。
+
+1 意味が変わる違いだけを、表にしてください
+2 数字、日にち、金額、人の名前の違いを、いちばん上にしてください
+3 どちらが正しいかは、決めないでください。私が録音を聞いて決めます
+4 表の下に、先に聞き直す所を、多くて5つ書いてください
+
+1つ目の文字: (ここに貼る)
+
+2つ目の文字: (ここに貼る)</pre><button type="button" data-for="p-gijiroku">この文をコピー</button><p class="sm">録音は、相手に一言ことわってから。お客さんの名前や会社の名前は、別の言葉に替えてから貼ってください。</p></div></details>
+<details name="d" id="akuma"><summary>見積書を出す前に、AIにダメ出しを頼む話</summary><div class="in"><p>先にAIに断られておけば、直してから出せます。ダメ出しは3つだけ。どれが一番いたいでしょう？</p>
+<pre id="p-akuma">あなたは、この見積書を受け取るお客さんの役です。
+頼むかどうか迷っています。気になる所を、3つだけ言ってください。
+
+- ほめなくていいです
+- 1つずつ、「どこが」「なぜ気になるか」「どんな1行を足せばよいか」の順で言ってください
+- 書いていないことは、決めつけずに「書いていません」と言ってください
+- 足す1行に入る数字や約束は、作らずに「＿＿」と空けてください
+- 値段を下げる話は、しないでください
+
+最後に、先に直す所を1つだけ選んでください。
+
+見積書の中身: (ここに貼る)</pre><button type="button" data-for="p-akuma">この文をコピー</button><p class="sm">名前、住所、電話番号は、消してから貼ってください。直すかどうかは、最後に自分で決めます。</p></div></details>
+<details name="d" id="madoguchi"><summary>よく聞かれる質問の答えを、AIと作る話</summary><div class="in"><p>何度も同じことを聞かれる。その答えを、しゃべって3つだけ作ります。次に聞かれたら、送るだけです。</p>
+<pre id="p-madoguchi">お客さんによく聞かれることの、答えの文を作ります。
+私の仕事: 〇〇
+
+よく聞かれることを、私に1つずつ聞いてください。全部で3つです。
+1つ聞いたら、私がどう答えているかも聞いてください。
+毎回、私の返事を待ってから、次へ進んでください。
+
+3つそろったら、お客さんに送れる「質問と答え」にまとめてください。
+- 1つの答えは、2行まで
+- 私が言っていない値段、日にち、約束は書かない
+- 私が「分からない」と言った所は、「直接お聞きください」と書く</pre><button type="button" data-for="p-madoguchi">この文をコピー</button></div></details>
+<details name="d" id="eikaigi"><summary>英語の会議で、置いていかれない準備の話</summary><div class="in"><p>翻訳が速くなっても、先に言葉を知っている人は楽です。最後に小さいクイズが出ます。3問とも当たるでしょうか？</p>
+<pre id="p-eikaigi">英語の打ち合わせの前に、準備を手伝ってください。
+今日の話: 〇〇
+
+1 出てきそうな英語を10個。やさしい日本語の意味と、カタカナの読みをつけてください
+2 聞き取れなかった時に、そのまま言える短い英語を3つ
+3 はじめのあいさつと、終わりのひと言を1つずつ
+
+そのあと、10個の中から3つ、クイズを1問ずつ出してください。私の答えを待ってから、次へ進んでください。</pre><button type="button" data-for="p-eikaigi">この文をコピー</button></div></details>
+<details name="d" id="chigau"><summary>おまけ。思った物と違った時に</summary><div class="in"><p>「違う」だけでは伝わりません。どこが違うかを1つだけ書きます。</p>
+<pre id="p-chigau">今の結果は、思っていた物と違います。
 - 違う所: (1つだけ書く)
 - こうしてほしい: (1つだけ書く)
 - 変えないでほしい所: (今のままでいい所を書く)
-直す前に、何を変えるかを3行で教えてください。</pre><button type="button" data-for="p2">この文をコピー</button></section>
-<section><h2>毎日の作業を、パソコンにやらせたくなったら</h2>
+直す前に、何を変えるかを3行で教えてください。</pre><button type="button" data-for="p-chigau">この文をコピー</button></div></details>
+<p class="src">「全部自動でやって」と「英語も足して」は、動画で本当に使った文が元です。ほかは、動画の話を自分の仕事で試すために書いた文です。</p>
+</section>
+<section id="tebiki"><h2>毎日の作業を、パソコンにやらせたくなったら</h2>
+<a class="go" href="https://note.com/lofty_pansy8625/n/n10a59d77666b"><b>手引き「知識ゼロから30日」</b><span>パソコンが苦手な人へ。AIに頼んで、毎日勝手に動く仕組みを作る順番です。1日に1つだけ。第2章の前半まで、無料で読めます</span><em>4,980円</em></a>
+</section>
+<section><h2>もう、Claude Codeを使っている人へ</h2>
 <a class="go" href="https://note.com/lofty_pansy8625/n/nb3d6b8b2bda1"><b>Claude Codeへの頼み方ひな型20</b><span>エラーが出た時、毎日決まった時間に動かす時、次の日に続ける時。僕が使って動いた文を20個にまとめました</span><em>500円</em></a>
 <a class="back" href="../#ja">入口のページへ戻る</a></section>
 </main>
-<footer><div><p>( ) の所だけ、自分の言葉に変えて使ってください。名前、住所、パスワードはAIに貼らないでください。</p><p>noteの記事のページには、広告のリンクが入っている物があります。</p><p>ビヨンド企画</p></div></footer>
+<footer><div><p>〇〇 や ( ) の所を、自分の言葉に変えて使ってください。名前、住所、パスワードはAIに貼らないでください。</p><p>noteの記事のページには、広告のリンクが入っている物があります。</p><p>ビヨンド企画</p></div></footer>
 <script>
 for(const b of document.querySelectorAll('button'))b.onclick=async()=>{const e=document.getElementById(b.dataset.for);let ok=false;try{await navigator.clipboard.writeText(e.textContent);ok=true}catch{const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}b.textContent=ok?'コピーしました':'文を選びました。長押しでコピーしてください';setTimeout(()=>b.textContent='この文をコピー',2500)};
+const op=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}};op();addEventListener('hashchange',op);
 </script></body></html>
