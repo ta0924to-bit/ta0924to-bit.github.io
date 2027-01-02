@@ -64,12 +64,13 @@ footer p+p{margin-top:8px}
 <div class="sign"><h1>AIビヨンドゼロ</h1><p>パソコンが苦手な僕が、AIに頼んでやってみたことを、失敗も全部見せています。</p></div></div>
 <nav aria-label="ことば"><a href="#ja" aria-current="page">日本語</a><a href="#en" lang="en">English</a></nav></header>
 <main>
-<!-- 悩みから選ぶ入口 ここから。教材を足す時は下の NAYAMI の u と from だけ直す -->
+<!-- 悩みから選ぶ入口 ここから(2番)。教材を足す時は下の NAYAMI の u と from だけ直す -->
 <style>
 #nayami .nb{display:inline-block}
 #nayami .lead{margin-bottom:14px}
 #nayami details{border:2px solid var(--line);border-radius:4px;margin-top:10px;background:var(--bg)}
 #nayami details[open]{border-color:var(--ink)}
+#nayami [data-v]>h3:first-child{margin-top:0}
 #nayami summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:12px;align-items:center;min-height:64px;padding:12px 16px;cursor:pointer;font-size:18px;font-weight:700;line-height:1.45;list-style:none}
 #nayami summary::-webkit-details-marker{display:none}
 #nayami summary::after{content:"";width:12px;height:12px;border:solid var(--r);border-width:0 3px 3px 0;transform:rotate(45deg);justify-self:center;margin-top:-6px}
@@ -86,11 +87,140 @@ footer p+p{margin-top:8px}
 #nayami pre{margin:0;padding:16px;background:var(--pan);border-radius:6px;font:inherit;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
 #nayami button.cp{width:100%;margin-top:10px;border-color:var(--r);background:var(--r);color:#fff}
 #nayami button.cp:hover{background:#a93112}
+#nayami .start{display:grid;gap:10px}
+#nayami .start button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;min-height:76px;padding:12px 16px;border-radius:8px}
+#nayami .start b{font-size:20px;line-height:1.35}
+#nayami .start span{grid-column:1;font-weight:400;font-size:15px;line-height:1.5;color:var(--sub)}
+#nayami .start em{grid-column:2;grid-row:1/span 2;font-style:normal;font-size:15px;white-space:nowrap}
+#nayami .start button[aria-pressed=true] span{color:inherit}
+#nayami [data-v]{margin-top:18px;padding-top:18px;border-top:2px solid var(--line);scroll-margin-top:8px}
+#nayami [data-v]:focus{outline:0}
+#nayami .ttl{font-size:22px;line-height:1.4;font-weight:700;margin-bottom:10px}
+#nayami .three{display:grid;gap:8px}
+#nayami .talk{display:grid;gap:10px;margin-top:14px}
+#nayami .talk p{max-width:88%;padding:12px 14px;border-radius:14px;white-space:pre-wrap;line-height:1.6}
+#nayami .me{justify-self:end;background:var(--g);color:#fff;border-bottom-right-radius:3px!important}
+#nayami .ai{justify-self:start;background:var(--pan);border-bottom-left-radius:3px!important}
+#nayami .big{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:10px;padding:10px 14px;border-radius:6px;background:var(--r);color:#fff;font-weight:700;text-align:center;text-decoration:none;line-height:1.4}
+#nayami .big:hover{background:#a93112}
+#nayami dl{margin:0;display:grid;gap:10px}
+#nayami dt{font-weight:700}#nayami dd{margin:0}
+#nayami .aft{margin-top:20px;padding:16px;border:2px solid var(--ink);border-radius:8px}
+#nayami .aft>p:first-child{font-weight:700;margin-bottom:10px}
 </style>
-<section id="nayami"><h2><span class="nb">いちばん困っているのは、</span><span class="nb">どれですか？</span></h2>
-<p class="lead">1つ押すと、今日ためせる1手が出ます。無料で、登録も要りません。</p>
+<section id="nayami"><h2><span class="nb">AIの前で、</span><span class="nb">手が止まっていませんか？</span></h2>
+<p class="lead">近い物を1つ押してください。最初の1回まで、ここで一緒にやります。</p>
+<div class="start">
+<button type="button" data-go="nani" aria-pressed="false"><b>AIって、何？</b><span>1分で分かって、1回ためす</span><em>無料</em></button>
+<button type="button" data-go="sawaru" aria-pressed="false"><b>このAI、触ってみたい</b><span>名前は聞いた。始め方が分からない</span><em>無料</em></button>
+<button type="button" data-go="komari" aria-pressed="false"><b>これに、困っている</b><span>面倒なことを、1つ楽にしたい</span><em>無料</em></button>
+</div>
 
-<details name="nayami"><summary>AIに何を頼むか、思いつかない</summary><div class="in">
+<div data-v="nani" tabindex="-1">
+<p class="ttl">まず、クイズです。つづきは、どっち？</p>
+<p>「むかしむかし、あるところに」</p>
+<div class="two" data-q="0" style="margin-top:10px"><button type="button">おじいさんが</button><button type="button">れいぞうこが</button></div>
+<p class="ans" role="status" hidden>いま、つづきに来そうな言葉を選びましたね。文を書くAIも、それと似たことをしています。</p>
+<div data-s="1"><h3>AIは、話しかけると、文で返事をくれる道具</h3>
+<p>たくさんの文を読んで、つづきに来そうな言葉をならべます。それで、どんな話にも返せます。自信たっぷりに、まちがえることもあります。</p>
+<h3>ここで練習。1つ、送ってみませんか？</h3>
+<div class="three" id="ren"><button type="button">卵と豆腐で、15分のおかずは？</button><button type="button">近所の集まりを、やさしく断る文は？</button><button type="button">「延滞金」って、かんたんに言うと？</button></div>
+<div class="talk" id="talk" aria-live="polite"></div></div>
+<div data-s="2"><p class="mini">これは見本の返事です。AIではなく、こちらで書きました。</p>
+<h3>同じ文を、本物に送ってみる</h3>
+<pre id="renbun"></pre>
+<a class="big" href="https://copilot.com/" target="_blank" rel="noopener" data-copy data-c="n-open">文をコピーして、本物のAIを開く</a>
+<p class="mini" role="status">開くのは、マイクロソフトのCopilot(コパイロット)です。無料で、登録しなくても始められます。文字を書く所を長く押して「貼り付け」(パソコンは、Ctrlを押しながらV)。矢印のボタンで送ります。</p>
+<div class="aft" hidden><p>返事は、来ましたか？</p>
+<div class="two"><button type="button" data-r="ok">来た</button><button type="button" data-r="ng">止まった</button></div>
+<div data-ok hidden><p class="ans"><b>1回目、できました。</b>いちばん重い1回が、終わりました。</p>
+<div data-line><p class="ans">つぎは、自分の困りごとに合うAIを見つけます。表が2枚、LINEに届きます。</p><a class="big" href="https://lin.ee/TQfGlyP" data-c="line">LINEで「早見表」を受け取る</a><p class="mini">友だちになって「早見表」と送ります。無料です。ビヨンド企画の公式アカウントです。</p></div>
+<div data-nol><p class="ans">つぎは、自分の困りごとで、もう1回。</p><button type="button" class="cp" data-go="komari">困りごとを選ぶ</button></div></div>
+<div data-ng hidden><p class="ans">止まるのは、ふつうです。登録も、貼り方も、1手ずつ案内する所があります。</p><a class="big" href="https://ai-kyoushuujo.pages.dev/" data-c="kyoushuujo">はじめてのAI教習所で、1手ずつ</a></div></div></div>
+<p class="mini">使ったことがない人は、10人のうち、およそ4人。あなただけではありません(総務省「令和8年版 情報通信白書」、15歳以上の調査)。</p>
+</div>
+
+<div data-v="sawaru" tabindex="-1">
+<p class="ttl">気になる名前は、どれですか？</p>
+<div class="two" id="ais"><button type="button" data-ai="chatgpt" aria-pressed="false">ChatGPT</button><button type="button" data-ai="gemini" aria-pressed="false">Gemini</button><button type="button" data-ai="claude" aria-pressed="false">Claude</button><button type="button" data-ai="copilot" aria-pressed="false">Copilot</button><button type="button" data-ai="code" aria-pressed="false">Claude Code</button><button type="button" data-ai="dore" aria-pressed="false">分からない</button></div>
+<div id="aip" tabindex="-1" style="margin-top:22px;outline:0"><div data-a="chatgpt" hidden><p class="ttl">ChatGPT<small style="display:block;font-size:15px;font-weight:400">チャットジーピーティー。作っている会社はOpenAI</small></p>
+<p>「何て聞けばいいか分からない」時の、最初の相手です。</p>
+<h3>できること</h3><p>文で相談する。写真を見せて聞く。絵を作る。</p>
+<h3>お金</h3><p>0円から。文のやり取りは、ふつうに使う分には数の上限がありません。写真、絵、声は数に限りがあります。無料では、広告が出ることがあります。</p>
+<h3>始める時</h3><p>Gmailがなくても登録できます。13歳からです。</p>
+<h3>最初の1回は、この文</h3><pre>AIを使うのは、今日が初めてです。
+今いちばん面倒なことを、1つ楽にしたいです。
+短い質問を1つずつ、全部で3つしてください。
+最後に、今日できることを1つだけ教えてください。
+名前や住所は聞かないでください。</pre>
+<a class="big" href="https://chatgpt.com/" target="_blank" rel="noopener" data-copy data-c="a-open">文をコピーして、ChatGPTを開く</a>
+<p class="mini" role="status">開いたら、文字を書く所を長く押して「貼り付け」(パソコンは、Ctrlを押しながらV)。矢印のボタンで送ります。</p>
+<div class="aft" hidden><p>返事は、来ましたか？</p>
+<div class="two"><button type="button" data-r="ok">来た</button><button type="button" data-r="ng">止まった</button></div>
+<div data-ok hidden><p class="ans"><b>1回目、できました。</b>いちばん重い1回が、終わりました。</p>
+<div data-line><p class="ans">つぎは、自分の困りごとに合うAIを見つけます。表が2枚、LINEに届きます。</p><a class="big" href="https://lin.ee/TQfGlyP" data-c="line">LINEで「早見表」を受け取る</a><p class="mini">友だちになって「早見表」と送ります。無料です。ビヨンド企画の公式アカウントです。</p></div>
+<div data-nol><p class="ans">つぎは、自分の困りごとで、もう1回。</p><button type="button" class="cp" data-go="komari">困りごとを選ぶ</button></div></div>
+<div data-ng hidden><p class="ans">止まるのは、ふつうです。登録も、貼り方も、1手ずつ案内する所があります。</p><a class="big" href="https://ai-kyoushuujo.pages.dev/" data-c="kyoushuujo">はじめてのAI教習所で、1手ずつ</a></div></div></div><div data-a="gemini" hidden><p class="ttl">Gemini<small style="display:block;font-size:15px;font-weight:400">ジェミニ。作っている会社はGoogle</small></p>
+<p>手がふさがっている時に、声で話せる相手です。</p>
+<h3>できること</h3><p>声で話す。カメラで見ている物を見せて聞く。絵を作る。</p>
+<h3>お金</h3><p>0円から。使える量に限りがあり、5時間ごとに戻ります。</p>
+<h3>始める時</h3><p>Googleのアカウント(Gmail)で入ります。13歳からです。</p>
+<h3>最初の1回は、この文</h3><pre>家にある食べ物を3つ言います。
+15分でできるおかずを、1つだけ教えてください。
+作り方は3行でお願いします。
+先に、食べられない物があるかを聞いてください。</pre>
+<a class="big" href="https://gemini.google.com/" target="_blank" rel="noopener" data-copy data-c="a-open">文をコピーして、Geminiを開く</a>
+<p class="mini" role="status">開いたら、文字を書く所を長く押して「貼り付け」(パソコンは、Ctrlを押しながらV)。矢印のボタンで送ります。</p>
+<div class="aft" hidden><p>返事は、来ましたか？</p>
+<div class="two"><button type="button" data-r="ok">来た</button><button type="button" data-r="ng">止まった</button></div>
+<div data-ok hidden><p class="ans"><b>1回目、できました。</b>いちばん重い1回が、終わりました。</p>
+<div data-line><p class="ans">つぎは、自分の困りごとに合うAIを見つけます。表が2枚、LINEに届きます。</p><a class="big" href="https://lin.ee/TQfGlyP" data-c="line">LINEで「早見表」を受け取る</a><p class="mini">友だちになって「早見表」と送ります。無料です。ビヨンド企画の公式アカウントです。</p></div>
+<div data-nol><p class="ans">つぎは、自分の困りごとで、もう1回。</p><button type="button" class="cp" data-go="komari">困りごとを選ぶ</button></div></div>
+<div data-ng hidden><p class="ans">止まるのは、ふつうです。登録も、貼り方も、1手ずつ案内する所があります。</p><a class="big" href="https://ai-kyoushuujo.pages.dev/" data-c="kyoushuujo">はじめてのAI教習所で、1手ずつ</a></div></div></div><div data-a="claude" hidden><p class="ttl">Claude<small style="display:block;font-size:15px;font-weight:400">クロード。作っている会社はAnthropic</small></p>
+<p>長い文を読んだり、文を直したりする時の相手です。</p>
+<h3>できること</h3><p>文を直す。長い文をまとめる。書類や表のファイルを作る。写真のような絵は作れません。</p>
+<h3>お金</h3><p>0円から。使える量に限りがあり、5時間ごとと1週間ごとに決まっています。</p>
+<h3>始める時</h3><p>メールかGoogleで登録し、スマホの番号に届く数字を入れます。18歳からです。</p>
+<h3>最初の1回は、この文</h3><pre>下の文を、ていねいで短い文に直してください。
+私が書いていないことは、足さないでください。
+最後に、直した所を1行で教えてください。
+
+直してほしい文: (ここに書く)</pre>
+<a class="big" href="https://claude.ai/" target="_blank" rel="noopener" data-copy data-c="a-open">文をコピーして、Claudeを開く</a>
+<p class="mini" role="status">開いたら、文字を書く所を長く押して「貼り付け」(パソコンは、Ctrlを押しながらV)。矢印のボタンで送ります。</p>
+<div class="aft" hidden><p>返事は、来ましたか？</p>
+<div class="two"><button type="button" data-r="ok">来た</button><button type="button" data-r="ng">止まった</button></div>
+<div data-ok hidden><p class="ans"><b>1回目、できました。</b>いちばん重い1回が、終わりました。</p>
+<div data-line><p class="ans">つぎは、自分の困りごとに合うAIを見つけます。表が2枚、LINEに届きます。</p><a class="big" href="https://lin.ee/TQfGlyP" data-c="line">LINEで「早見表」を受け取る</a><p class="mini">友だちになって「早見表」と送ります。無料です。ビヨンド企画の公式アカウントです。</p></div>
+<div data-nol><p class="ans">つぎは、自分の困りごとで、もう1回。</p><button type="button" class="cp" data-go="komari">困りごとを選ぶ</button></div></div>
+<div data-ng hidden><p class="ans">止まるのは、ふつうです。登録も、貼り方も、1手ずつ案内する所があります。</p><a class="big" href="https://ai-kyoushuujo.pages.dev/" data-c="kyoushuujo">はじめてのAI教習所で、1手ずつ</a></div></div></div><div data-a="copilot" hidden><p class="ttl">Copilot<small style="display:block;font-size:15px;font-weight:400">コパイロット。作っている会社はマイクロソフト</small></p>
+<p>登録しないで、まず1回だけためしたい人に。</p>
+<h3>できること</h3><p>文で相談する。ネットで調べて答える。</p>
+<h3>お金</h3><p>0円から。ワードやエクセルの中で使う形は、別の有料プランです。</p>
+<h3>始める時</h3><p>登録しなくても、始められます。入ると、絵や長い話もできます。</p>
+<h3>最初の1回は、この文</h3><pre>「円安」を、買い物にたとえて、3行で教えてください。
+どのページで調べたかも、書いてください。</pre>
+<a class="big" href="https://copilot.com/" target="_blank" rel="noopener" data-copy data-c="a-open">文をコピーして、Copilotを開く</a>
+<p class="mini" role="status">開いたら、文字を書く所を長く押して「貼り付け」(パソコンは、Ctrlを押しながらV)。矢印のボタンで送ります。</p>
+<div class="aft" hidden><p>返事は、来ましたか？</p>
+<div class="two"><button type="button" data-r="ok">来た</button><button type="button" data-r="ng">止まった</button></div>
+<div data-ok hidden><p class="ans"><b>1回目、できました。</b>いちばん重い1回が、終わりました。</p>
+<div data-line><p class="ans">つぎは、自分の困りごとに合うAIを見つけます。表が2枚、LINEに届きます。</p><a class="big" href="https://lin.ee/TQfGlyP" data-c="line">LINEで「早見表」を受け取る</a><p class="mini">友だちになって「早見表」と送ります。無料です。ビヨンド企画の公式アカウントです。</p></div>
+<div data-nol><p class="ans">つぎは、自分の困りごとで、もう1回。</p><button type="button" class="cp" data-go="komari">困りごとを選ぶ</button></div></div>
+<div data-ng hidden><p class="ans">止まるのは、ふつうです。登録も、貼り方も、1手ずつ案内する所があります。</p><a class="big" href="https://ai-kyoushuujo.pages.dev/" data-c="kyoushuujo">はじめてのAI教習所で、1手ずつ</a></div></div></div><div data-a="code" hidden><p class="ttl">Claude Code<small style="display:block;font-size:15px;font-weight:400">クロードコード。作っている会社はAnthropic</small></p>
+<p>パソコンの中の作業を、日本語で頼む道具です。話すだけのAIとは、少しちがいます。</p>
+<h3>できること</h3><p>ファイルを整理する。毎日の作業を、決まった時間に動かす仕組みを作る。</p>
+<h3>お金</h3><p>無料のClaudeには、入っていません。月20ドル(税は別)からです。</p>
+<h3>始める時</h3><p>パソコンが要ります。お金を払う前に、自分の作業が自動にできそうかを、無料のAIで見てもらえます。</p>
+<button type="button" class="cp" data-go="komari" data-open="k-jidou">先に、できるか見てもらう</button></div>
+<div data-a="dore" hidden><p class="ttl">名前は、知らなくて大丈夫です</p><p>スマホかパソコンか、声か文字か。5つ答えると、合うAIが1つ出ます。始め方も、1手ずつ出ます。</p>
+<a class="big" href="https://ai-kyoushuujo.pages.dev/" data-c="kyoushuujo">はじめてのAI教習所で、1つ選んでもらう</a></div></div>
+<p class="mini">お金と決まりは、2027年1月2日に見た物です(ChatGPTとGeminiの年、Claudeの登録のしかたは、2026年12月30日)。変わることがあるので、始める前に、そのAIの画面で見てください。</p>
+</div>
+
+<div data-v="komari" tabindex="-1">
+<p class="ttl">困っているのは、どれですか？</p>
+<details name="nayami" data-k="k-omoitsuka"><summary>AIに何を頼むか、思いつかない</summary><div class="in">
 <h3>クイズ。先に決めるのは、どっち？</h3>
 <div class="two" data-q="0"><button type="button">困っていること</button><button type="button">使うAI</button></div>
 <p class="ans" role="status" hidden>「困っていること」です。食べたい物が決まると、お店は選べます。AIも同じです。</p>
@@ -108,7 +238,7 @@ footer p+p{margin-top:8px}
 <div data-f="kyoushuu"><h3>もう少し、手を引いてほしいなら</h3><a class="go" href="https://ai-kyoushuujo.pages.dev/"><b>はじめてのAI教習所</b><span>困りごとを選ぶと、1手ずつ教える先生の文が出ます</span><em>無料</em></a></div>
 </div></details>
 
-<details name="nayami"><summary>現場から帰ると、もう動けない</summary><div class="in">
+<details name="nayami" data-k="k-genba"><summary>現場から帰ると、もう動けない</summary><div class="in">
 <h3>クイズ。疲れた夜、AIに頼む時に使うのは？</h3>
 <div class="two" data-q="1"><button type="button">ゆび</button><button type="button">声</button></div>
 <p class="ans" role="status" hidden>おすすめは「声」です。キーボードのマイクを押せば、寝ころんだままでも頼めます。</p>
@@ -122,7 +252,7 @@ footer p+p{margin-top:8px}
 <div data-f="hon"><h3>自分に合う「夜の5分」を知りたいなら</h3><a class="go" href="https://ta0924to-bit.github.io/oyakata/"><b>あなたは何タイプの親方？</b><span>4つの質問に答えるだけ</span><em>無料</em></a></div>
 </div></details>
 
-<details name="nayami"><summary>同じ数字を、何度も打っている</summary><div class="in">
+<details name="nayami" data-k="k-suuji"><summary>同じ数字を、何度も打っている</summary><div class="in">
 <h3>クイズ。表にする前に、先に決めると楽なのは？</h3>
 <div class="two" data-q="0"><button type="button">列の名前</button><button type="button">表の色</button></div>
 <p class="ans" role="status" hidden>「列の名前」です。入れる場所が先に決まると、あとは順番に言うだけになります。</p>
@@ -140,7 +270,7 @@ footer p+p{margin-top:8px}
 <div data-f="hyo"><p class="mini">この困りごとに合う教材は、まだ出していません。上の1手だけで大丈夫です。</p></div>
 </div></details>
 
-<details name="nayami"><summary>毎日の作業を、自動にしたい</summary><div class="in">
+<details name="nayami" data-k="k-jidou"><summary>毎日の作業を、自動にしたい</summary><div class="in">
 <h3>クイズ。最初に自動にするなら、どっち？</h3>
 <div class="two" data-q="1"><button type="button">いちばん大きい仕事</button><button type="button">いちばん小さい仕事</button></div>
 <p class="ans" role="status" hidden>「いちばん小さい仕事」です。うまくいかなくても、すぐ元に戻せます。</p>
@@ -156,7 +286,7 @@ footer p+p{margin-top:8px}
 <div data-p="tebiki"><h3>自分で動かす所まで、やってみたくなったら</h3><a class="go"><b>手引き「知識ゼロから30日」</b><span>AIに頼んで、自動で動く物を作る順番。1日に1つだけ。第2章の前半まで、無料で読めます</span><em>4,980円</em></a></div>
 </div></details>
 
-<details name="nayami"><summary>Claude Codeが、途中で止まる</summary><div class="in">
+<details name="nayami" data-k="k-claudecode"><summary>Claude Codeが、途中で止まる</summary><div class="in">
 <h3>クイズ。エラーが出た。AIに渡すのは、どっち？</h3>
 <div class="two" data-q="0"><button type="button">出た文を、そのまま</button><button type="button">自分でまとめた文</button></div>
 <p class="ans" role="status" hidden>「出た文を、そのまま」です。読めない英語の中に、直す手がかりが入っています。パスワードや鍵だけは消してください。</p>
@@ -172,12 +302,13 @@ footer p+p{margin-top:8px}
 <div data-p="hina"><h3>毎回、文を考えるのが面倒になったら</h3><a class="go"><b>Claude Codeへの頼み方ひな型20</b><span>毎日動かす時、次の日に続ける時、片づける時。貼るだけの文が20個</span><em>500円</em></a></div>
 </div></details>
 
-<details name="nayami"><summary>どれも、ちがう</summary><div class="in">
+<details name="nayami" data-k="k-chigau"><summary>どれも、ちがう</summary><div class="in">
 <p>それなら、ぴったりの教材は、まだありません。買わなくて大丈夫です。</p>
 <p class="mini">下の「無料の診断」と「動画の頼み方」は、だれでも使えます。合いそうな物があれば、そちらをどうぞ。</p>
 </div></details>
-
-<p class="mini">文は、ChatGPT、Gemini、Claudeのどれかに貼ります(「Claude Codeが、途中で止まる」の文だけは、Claude Codeに貼ります)。値段が付いている物は、ビヨンド企画が作って売っている教材です。押した答えは、どこにも送りません。</p>
+<p class="mini">文は、ChatGPT、Gemini、Claudeのどれかに貼ります(「Claude Codeが、途中で止まる」の文だけは、Claude Codeに貼ります)。値段が付いている物は、ビヨンド企画が作って売っている教材です。</p>
+</div>
+<p class="mini">どのAIにも、名前、住所、暗証番号、カードの番号は書かないでください。AIの会社から、お金はもらっていません。<span data-kazu hidden>どこが何回押されたかだけを数えています。だれが押したかは、記録しません。</span></p>
 <script>
 {
 /* u=記事のアドレス(空なら出ない)、from=見せ始める日時。出なかった日は u を空に戻す */
@@ -187,17 +318,52 @@ hyo:{u:"",from:"2027-01-05T21:30:00+09:00"},
 kyoushuu:{u:"",from:"2027-01-08T21:30:00+09:00"},
 tebiki:{u:"https://note.com/lofty_pansy8625/n/n10a59d77666b"},
 hina:{u:"https://note.com/lofty_pansy8625/n/nb3d6b8b2bda1"}};
-const box=document.getElementById('nayami'),all=s=>box.querySelectorAll(s);
+/* LINEの「早見表」が届くようになる日時。その前はLINEへ案内しない */
+const LINE_FROM="2027-01-05T12:30:00+09:00";
+/* 押された数を数える所。空なら何も送らない */
+const KAZU="https://beyond-kazu.pages.dev/api/kazu";
+const box=document.getElementById('nayami'),$=s=>box.querySelector(s),all=s=>box.querySelectorAll(s),sent={};
+const kz=k=>{if(!KAZU||sent[k])return;sent[k]=1;try{navigator.sendBeacon(KAZU,k)}catch{}};
+$('[data-kazu]').hidden=!KAZU;
 const draw=now=>{for(const k in NAYAMI){const p=NAYAMI[k],on=!!p.u&&!(p.from&&now<Date.parse(p.from));
  for(const e of all(`[data-p=${k}]`)){e.hidden=!on;if(on)e.querySelector('a').href=p.u}
- for(const e of all(`[data-f=${k}]`))e.hidden=on}};
+ for(const e of all(`[data-f=${k}]`))e.hidden=on}
+ const l=now>=Date.parse(LINE_FROM);for(const e of all('[data-line]'))e.hidden=!l;for(const e of all('[data-nol]'))e.hidden=l};
 draw(Date.now());
+const go=(v,o)=>{for(const e of all('[data-v]'))e.hidden=e.dataset.v!==v;
+ for(const b of all('.start button'))b.setAttribute('aria-pressed',b.dataset.go===v);
+ if(!v)return;const p=$(`[data-v=${v}]`),d=o&&$(`[data-k=${o}]`);if(d)d.open=true;return d||p};
+const move=e=>{if(!e)return;e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});e.focus({preventScroll:true})};
+/* #nayami は困りごとから、#nani と #sawaru はその所から開く。ほかは3つの入口だけ */
+const first=()=>{const h=location.hash.slice(1);go(h==='nayami'||h==='komari'?'komari':h==='nani'||h==='sawaru'?h:'');if(h==='nani'||h==='sawaru'||h==='komari')setTimeout(()=>move($(`[data-v=${h}]`)),60)};
+first();
+for(const b of all('[data-go]'))b.onclick=()=>{kz(b.dataset.go);move(go(b.dataset.go,b.dataset.open))};
+for(const e of all('[data-s]'))e.hidden=true;
+const show=e=>{e.hidden=false};
 for(const q of all('[data-q]')){const b=[...q.children],a=q.nextElementSibling;
  b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>y.setAttribute('aria-pressed',i===j));
-  a.dataset.t||=a.textContent;a.hidden=false;a.textContent=(i===+q.dataset.q?'当たり。':'おしい。')+a.dataset.t})}
-for(const c of all('.cp'))c.onclick=async()=>{const e=c.previousElementSibling;let ok=false;
- try{await navigator.clipboard.writeText(e.textContent);ok=true}catch{const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}
+  a.dataset.t||=a.textContent;a.hidden=false;a.textContent=(i===+q.dataset.q?'当たり。':'おしい。')+a.dataset.t;
+  if(q.closest('[data-v=nani]'))show($('[data-s="1"]'))})}
+const REN=[['卵と豆腐があります。15分でできるおかずを、1つだけ教えてください。','「豆腐の卵とじ」はどうですか？\n1 豆腐を、だしとしょうゆで温める\n2 といた卵を、回し入れる\n3 ふたをして、火が通るまで待つ\n食べられない物があれば、教えてください。'],
+['近所の集まりを断る文を、やさしく3行で書いてください。','お誘い、ありがとうございます。\n今回は、遠慮します。\nまた声をかけてもらえると、うれしいです。'],
+['「延滞金」を、小学生にも分かる言葉で教えてください。','決められた日までに払わなかった時に、足して払うお金です。\n税金や保険料の紙に、よく出てきます。\nいくらになるかは、紙を出した役所に聞いてください。']];
+const rb=[...$('#ren').children];
+rb.forEach((b,i)=>b.onclick=()=>{kz('n-chat');rb.forEach((y,j)=>y.setAttribute('aria-pressed',i===j));
+ const t=$('#talk');t.replaceChildren();const add=(c,x)=>{const p=document.createElement('p');p.className=c;p.textContent=x;t.append(p);return p};
+ add('me',REN[i][0]);const a=add('ai','……');$('#renbun').textContent=REN[i][0];
+ clearTimeout(t.t);t.t=setTimeout(()=>{a.textContent=REN[i][1];show($('[data-s="2"]'))},700)});
+for(const b of all('[data-ai]'))b.onclick=()=>{kz('a-'+b.dataset.ai);for(const x of all('[data-ai]'))x.setAttribute('aria-pressed',x===b);
+ for(const x of all('[data-a]'))x.hidden=x.dataset.a!==b.dataset.ai;move($('#aip'))};
+const copy=async e=>{try{await navigator.clipboard.writeText(e.textContent);return true}catch{const r=document.createRange();r.selectNodeContents(e);const s=getSelection();s.removeAllRanges();s.addRange(r);try{return document.execCommand('copy')}catch{return false}}};
+for(const a of all('[data-copy]'))a.onclick=()=>{const pre=a.previousElementSibling,n=a.nextElementSibling;copy(pre).then(ok=>{n.textContent=ok?'コピーしました。開いたページの、文字を書く所を長く押して「貼り付け」(パソコンは、Ctrlを押しながらV)。矢印のボタンで送ります。':'コピーできませんでした。上の四角の文を長く押して、コピーしてください。'});show(a.parentElement.querySelector('.aft'))};
+for(const w of all('.aft'))for(const b of w.querySelectorAll('[data-r]'))b.onclick=()=>{const r=b.dataset.r;kz((w.closest('[data-v=nani]')?'n-':'a-')+r);
+ for(const x of w.querySelectorAll('[data-r]'))x.setAttribute('aria-pressed',x===b);w.querySelector('[data-ok]').hidden=r!=='ok';w.querySelector('[data-ng]').hidden=r!=='ng'};
+for(const a of all('[data-c]'))a.addEventListener('click',()=>kz(a.dataset.c));
+for(const d of all('details'))d.addEventListener('toggle',()=>{if(d.open)kz(d.dataset.k)});
+for(const e of all('[data-p]'))e.querySelector('a').addEventListener('click',()=>kz('p-'+e.dataset.p));
+for(const c of all('pre+.cp'))c.onclick=async()=>{kz('k-copy');const ok=await copy(c.previousElementSibling);
  c.textContent=ok?'コピーしました。AIに貼ってください':'文を選びました。長押しでコピーしてください';setTimeout(()=>c.textContent='この文をコピー',3000)};
+addEventListener('hashchange',first);
 /*PREVIEW*/
 }
 </script>
@@ -294,7 +460,7 @@ for(const c of all('.cp'))c.onclick=async()=>{const e=c.previousElementSibling;l
 {
 const show=()=>{
   const h=location.hash;
-  const en=h==='#en'||(h!=='#ja'&&!/^ja/i.test(navigator.language||'ja'));
+  const en=h==='#en'||(!['#ja','#nayami','#komari','#nani','#sawaru'].includes(h)&&!/^ja/i.test(navigator.language||'ja'));
   document.getElementById('ja').hidden=en;
   document.getElementById('en').hidden=!en;
   document.documentElement.lang=en?'en':'ja';
